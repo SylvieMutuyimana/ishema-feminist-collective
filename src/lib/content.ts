@@ -38,7 +38,7 @@ export const focusAreas = [
     image: community,
     why: "Belonging should never be a privilege. Safe, confidential spaces are the ground on which care, solidarity and joy can grow.",
     approach: ["Community-defined safety", "Confidentiality and care first", "Rooted in local culture"],
-    activities: ["Community gatherings", "Peer support circles", "Spaces for rest and joy"],
+    activities: ["Safe physical spaces", "Safe virtual spaces", "Peer support and community"],
   },
   {
     slug: "health-wellbeing",
@@ -82,7 +82,7 @@ export const focusAreas = [
     image: joy,
     why: "Exclusion is also economic. Equitable access to resources and opportunity lets people build lives of dignity and independence.",
     approach: ["Equitable access to resources", "Economic empowerment", "Collective solutions"],
-    activities: ["Skills and livelihoods", "Information on opportunities", "Economic empowerment initiatives"],
+    activities: ["Entrepreneurship support", "Financial education", "Access to resources"],
   },
 ];
 
