@@ -35,7 +35,7 @@ function Stories() {
 
   return (
     <>
-      <PageHero eyebrow="The Ishema Journal ✳ Issue 01" title={<>Stories that <span className="font-serif-i normal-case text-purple">move</span> us.</>} intro="All entries below are clearly marked samples until the collective publishes real editorial content." />
+      <PageHero eyebrow="The Ishema Journal — Issue 01" title={<>Stories that <span className="font-serif-i normal-case text-purple">move</span> us.</>} intro="All entries below are clearly marked samples until the collective publishes real editorial content." />
 
       <section className="sticky top-20 z-30 border-y bg-cream/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-4 md:flex-row md:items-center">

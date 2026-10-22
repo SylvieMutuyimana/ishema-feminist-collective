@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/site/Art";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
-import { FinalCta } from "@/components/site/FinalCta";
 import { focusAreas, toneBg } from "@/lib/content";
 
 export const Route = createFileRoute("/work/")({
@@ -23,7 +22,7 @@ function Work() {
   return (
     <>
       <PageHero
-        eyebrow="Our work ✳ Six focus areas"
+        eyebrow="Our work — Six focus areas"
         title={<>Change takes many forms. <span className="font-serif-i normal-case text-coral">Our work connects them.</span></>}
         intro="Every area is woven together by one thread: cross-generational learning — wisdom shared, futures shaped."
       >
@@ -57,7 +56,6 @@ function Work() {
           </div>
         </section>
       ))}
-      <FinalCta />
     </>
   );
 }

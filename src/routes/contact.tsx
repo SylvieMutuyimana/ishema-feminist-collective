@@ -43,7 +43,7 @@ function Contact() {
       <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-pink/40 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-coral">Contact ✳ Privacy first</p>
+          <p className="eyebrow text-coral">Contact — Privacy first</p>
           <h1 className="animate-rise mt-5 text-4xl font-extrabold uppercase md:text-6xl">Let's connect with <span className="font-serif-i normal-case text-purple">intention.</span></h1>
           <p className="mt-6 text-lg text-muted-foreground">Whether you're seeking community, collaboration or information, we'd love to hear from you. We only ask for what we need to reply.</p>
           <div className="relative mt-12 h-72">

@@ -27,7 +27,7 @@ function Opps() {
   const feat = opportunities[0];
   return (
     <>
-      <PageHero tone="bg-purple text-cream" eyebrow="Board ✳ Demonstration listings" title={<>Open doors. <span className="font-serif-i normal-case text-gold">Shared</span> futures.</>} />
+      <PageHero tone="bg-purple text-cream" eyebrow="Board — Demonstration listings" title={<>Open doors. <span className="font-serif-i normal-case text-gold">Shared</span> futures.</>} />
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-coral p-10 text-cream md:p-14">

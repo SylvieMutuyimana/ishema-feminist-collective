@@ -2,7 +2,6 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Art } from "@/components/site/Art";
 import { Arches } from "@/components/site/Arches";
 import { Reveal } from "@/components/site/Reveal";
-import { FinalCta } from "@/components/site/FinalCta";
 import { focusAreas, resources, stories, toneBg } from "@/lib/content";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -75,35 +74,12 @@ function Program() {
         </div>
       </section>
 
-      <section className="bg-card py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2">
-          <div>
-            <p className="eyebrow text-blue">Related resources</p>
-            {resources.slice(idx % 3, (idx % 3) + 2).map((r) => (
-              <Link key={r.title} to="/resources" className="group mt-4 flex items-center justify-between border-b py-4">
-                <span className="text-lg font-bold group-hover:text-purple">{r.title}</span><span className="text-xs text-muted-foreground">{r.size}</span>
-              </Link>
-            ))}
-          </div>
-          <div>
-            <p className="eyebrow text-coral">Related stories</p>
-            {stories.slice(idx % 4, (idx % 4) + 2).map((s) => (
-              <Link key={s.slug} to="/stories/$slug" params={{ slug: s.slug }} className="group mt-4 flex items-center gap-4 border-b py-4">
-                <Art v={s.image} className={`h-14 w-14 rounded-full `} />
-                <span className="text-lg font-bold group-hover:text-purple">{s.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <Link to="/work/$slug" params={{ slug: next.slug }} className={`group block py-16 ${toneBg[next.tone]}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
           <div><p className="eyebrow opacity-80">Next focus area</p><p className="font-display mt-2 text-3xl font-extrabold uppercase md:text-5xl">{next.title}</p></div>
           <span className="text-5xl transition group-hover:translate-x-3">→</span>
         </div>
       </Link>
-      <FinalCta />
     </>
   );
 }

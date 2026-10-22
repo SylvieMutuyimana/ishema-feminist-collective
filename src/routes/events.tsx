@@ -24,7 +24,7 @@ function Events() {
   const list = events.filter((e) => e.status === tab);
   return (
     <>
-      <PageHero tone="bg-dusk text-cream" eyebrow="Events ✳ Placeholder listings" title={<>Come together. <span className="font-serif-i normal-case text-gold">Celebrate</span> together.</>} intro="Locations of community gatherings are shared privately with registered participants only." />
+      <PageHero tone="bg-dusk text-cream" eyebrow="Events — Placeholder listings" title={<>Come together. <span className="font-serif-i normal-case text-gold">Celebrate</span> together.</>} intro="Locations of community gatherings are shared privately with registered participants only." />
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="inline-flex rounded-full bg-card p-1">

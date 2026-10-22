@@ -26,12 +26,10 @@ function Home() {
     <>
       {/* HERO */}
       <section className="grain relative min-h-screen overflow-hidden pt-32 pb-16">
-        <div className="pointer-events-none absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-pink/40 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/3 -right-40 h-[480px] w-[480px] rounded-full bg-gold/30 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow animate-rise flex items-center gap-3">
-              <span className="inline-block h-2 w-2 rounded-full bg-coral" /> Kigali ✳ Rwanda ✳ Est. by community
+              <span className="inline-block h-2 w-2 rounded-full bg-coral" /> Ishema — Kinyarwanda for pride · since 2024
             </p>
             <h1 className="animate-rise mt-6 text-[2.6rem] font-extrabold uppercase leading-[0.95] sm:text-6xl xl:text-7xl" style={{ animationDelay: ".1s" }}>
               Rooted in <span className="font-serif-i normal-case text-purple">community</span>.
@@ -67,14 +65,7 @@ function Home() {
               <Orbit className="animate-spin-slow h-full w-full" />
               <Star className="absolute inset-0 m-auto h-8 w-8 text-coral" />
             </div>
-            <span className="absolute top-1/2 -left-4 -rotate-6 rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-widest shadow-lg">Joy is political</span>
-            <span className="absolute top-8 right-10 rotate-6 rounded-full bg-purple px-4 py-2 text-xs font-bold uppercase tracking-widest text-cream shadow-lg">LBQGNC ✳ Rwanda</span>
           </div>
-        </div>
-        <div className="mt-10 flex justify-center">
-          <span className="eyebrow flex flex-col items-center gap-2 text-muted-foreground">
-            Scroll <span className="h-10 w-px animate-pulse bg-navy/40" />
-          </span>
         </div>
       </section>
 
@@ -106,15 +97,6 @@ function Home() {
             <Link to="/about" className="link-u mt-8 inline-block font-bold">Meet the Collective →</Link>
           </Reveal>
         </div>
-        <Reveal className="mx-auto mt-20 max-w-7xl px-6">
-          <div className="relative overflow-hidden rounded-[2.5rem]">
-            <Art v={images.community} className={`h-[420px] w-full  md:h-[560px]`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent" />
-            <p className="absolute bottom-8 left-8 max-w-md font-display text-2xl font-bold text-cream md:text-3xl">
-              “Solidarity is a place we build together.”
-            </p>
-          </div>
-        </Reveal>
       </section>
 
       {/* WHAT WE DO — BENTO */}
@@ -167,41 +149,6 @@ function Home() {
           </p>
         </Reveal>
       </section>
-
-      {/* CROSS-GENERATIONAL */}
-      <section className="py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
-          <Reveal className="relative">
-            <div className="blob-mask overflow-hidden">
-              <Art v={images.mentor} className={`h-[520px] w-full `} />
-            </div>
-            <div className="absolute -right-4 -bottom-6 flex h-32 w-32 items-center justify-center rounded-full bg-gold text-center font-display text-sm font-bold uppercase leading-tight shadow-xl md:-right-8">
-              Then<br />✳<br />Now
-            </div>
-          </Reveal>
-          <Reveal delay={150}>
-            <p className="eyebrow text-blue">03 — Across generations</p>
-            <h2 className="mt-5 text-4xl font-extrabold uppercase md:text-5xl">Wisdom shared.<br /><span className="font-serif-i normal-case text-coral">Futures shaped.</span></h2>
-            <ol className="mt-10 space-y-0">
-              {[
-                ["Mentorship", "Elders and youth walking side by side."],
-                ["Shared experience", "Stories that carry our histories forward."],
-                ["Learning", "Knowledge that moves in every direction."],
-                ["Collective resilience", "Strength that outlives any one of us."],
-              ].map(([t, d], i) => (
-                <li key={t} className="group flex gap-6 border-t py-5 last:border-b">
-                  <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-navy font-bold transition group-hover:bg-navy group-hover:text-cream">{i + 1}</span>
-                  <div>
-                    <h3 className="text-xl font-bold">{t}</h3>
-                    <p className="text-muted-foreground">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ACROSS RWANDA */}
       <section className="relative overflow-hidden bg-navy py-28 text-cream">
         <div className="mx-auto max-w-7xl px-6">
@@ -261,29 +208,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* RESOURCES & OPPS */}
-      <section className="pb-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <h2 className="text-center text-4xl font-extrabold uppercase md:text-5xl">Knowledge is <span className="text-dawn">collective power.</span></h2>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {[
-              { to: "/resources" as const, t: "Resources", d: "Guides, toolkits, reports and learning materials to learn, share and grow.", c: "bg-gold text-navy" },
-              { to: "/opportunities" as const, t: "Opportunities", d: "Calls, vacancies, partnerships and announcements from the collective.", c: "bg-purple text-cream" },
-            ].map((p) => (
-              <Link key={p.t} to={p.to} className={`group relative min-h-[320px] overflow-hidden rounded-[2.5rem] p-10 ${p.c}`}>
-                <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full border-[30px] border-current opacity-10 transition duration-700 group-hover:scale-150" />
-                <p className="font-display text-5xl font-extrabold uppercase md:text-6xl">{p.t}</p>
-                <p className="mt-5 max-w-sm opacity-85">{p.d}</p>
-                <span className="absolute right-10 bottom-10 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-xl text-cream transition group-hover:rotate-[-45deg]">→</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <FinalCta />
     </>
   );
