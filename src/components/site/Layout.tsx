@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useEffect, useState, type ReactNode } from "react";
 import logo from "@/assets/ifc_logo.jpg.asset.json";
 import { Arches } from "./Arches";
@@ -113,12 +114,7 @@ export function SiteHeader() {
             </nav>
             <div className="relative hidden h-[480px] lg:col-span-5 lg:block">
               {menuImages.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt=""
-                  className={`arch-mask absolute inset-0 h-full w-full object-cover transition duration-700 ${hover === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}
-                />
+                <Art v={src} className={`arch-mask absolute inset-0 h-full w-full  transition duration-700 ${hover === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`} />
               ))}
               <span className="absolute -bottom-4 -left-4 rounded-full bg-coral px-5 py-2 text-xs font-bold uppercase tracking-widest">Rooted ✳ Rising</span>
             </div>

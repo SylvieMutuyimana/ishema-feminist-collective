@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
@@ -38,7 +39,7 @@ function Work() {
           <div className={`mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 ${i % 2 ? "" : ""}`}>
             <Reveal className={i % 2 ? "lg:order-2" : ""}>
               <div className="relative">
-                <img src={f.image} alt="" className={`h-[460px] w-full object-cover ${i % 3 === 0 ? "arch-mask" : i % 3 === 1 ? "rounded-full" : "blob-mask"}`} loading="lazy" />
+                <Art v={f.image} className={`h-[460px] w-full  ${i % 3 === 0 ? "arch-mask" : i % 3 === 1 ? "rounded-full" : "blob-mask"}`} />
                 <span className="font-display absolute -bottom-6 left-6 text-8xl font-extrabold opacity-90 text-dawn md:text-9xl">{f.n}</span>
               </div>
             </Reveal>

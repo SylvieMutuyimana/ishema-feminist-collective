@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { Arches, Orbit, Star } from "@/components/site/Arches";
 import { Marquee, Reveal } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
@@ -54,13 +55,13 @@ function Home() {
           <div className="relative h-[520px] md:h-[620px] lg:col-span-6">
             <Arches className="absolute -top-6 left-1/2 w-[110%] max-w-none -translate-x-1/2" />
             <div className="arch-mask absolute bottom-0 left-1/2 h-[78%] w-[62%] -translate-x-1/2 overflow-hidden shadow-2xl">
-              <img src={images.hero1} alt="Two queer Rwandan women embracing, laughing in golden light" className="h-full w-full object-cover" width={928} height={1152} />
+              <Art v={images.hero1} className={`h-full w-full `} />
             </div>
             <div className="animate-floaty absolute bottom-10 -left-2 h-44 w-36 overflow-hidden rounded-full border-4 border-cream shadow-xl md:h-56 md:w-44">
-              <img src={images.portrait} alt="Gender non-conforming person in a yellow suit" className="h-full w-full object-cover" />
+              <Art v={images.portrait} className={`h-full w-full `} />
             </div>
             <div className="animate-floaty absolute top-24 -right-2 h-36 w-36 overflow-hidden rounded-[2rem] border-4 border-cream shadow-xl md:h-44 md:w-44" style={{ animationDelay: "-3s" }}>
-              <img src={images.joy} alt="Woman dancing joyfully" className="h-full w-full object-cover" />
+              <Art v={images.joy} className={`h-full w-full `} />
             </div>
             <div className="absolute right-4 bottom-4 h-32 w-32 text-navy md:h-40 md:w-40">
               <Orbit className="animate-spin-slow h-full w-full" />
@@ -107,7 +108,7 @@ function Home() {
         </div>
         <Reveal className="mx-auto mt-20 max-w-7xl px-6">
           <div className="relative overflow-hidden rounded-[2.5rem]">
-            <img src={images.community} alt="Queer friends laughing in a circle on a Rwandan hillside" className="h-[420px] w-full object-cover md:h-[560px]" loading="lazy" width={1536} height={1024} />
+            <Art v={images.community} className={`h-[420px] w-full  md:h-[560px]`} />
             <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent" />
             <p className="absolute bottom-8 left-8 max-w-md font-display text-2xl font-bold text-cream md:text-3xl">
               “Solidarity is a place we build together.”
@@ -135,7 +136,7 @@ function Home() {
                 className={`group relative overflow-hidden rounded-[2rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-2xl ${toneBg[f.tone]} ${bento[i]}`}
               >
                 {i === 0 && (
-                  <img src={f.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity transition duration-700 group-hover:scale-105 group-hover:opacity-50" loading="lazy" />
+                  <Art v={f.image} className={`absolute inset-0 h-full w-full  opacity-35  transition duration-700 group-hover:scale-105 group-hover:opacity-50`} />
                 )}
                 <div className="absolute -right-12 -bottom-12 h-48 w-48 rounded-full border-[18px] border-current opacity-15 transition duration-700 group-hover:scale-125" />
                 <div className="relative flex h-full flex-col justify-between">
@@ -172,7 +173,7 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <Reveal className="relative">
             <div className="blob-mask overflow-hidden">
-              <img src={images.mentor} alt="An elder and a young queer person sharing a book" className="h-[520px] w-full object-cover" loading="lazy" />
+              <Art v={images.mentor} className={`h-[520px] w-full `} />
             </div>
             <div className="absolute -right-4 -bottom-6 flex h-32 w-32 items-center justify-center rounded-full bg-gold text-center font-display text-sm font-bold uppercase leading-tight shadow-xl md:-right-8">
               Then<br />✳<br />Now
@@ -239,7 +240,7 @@ function Home() {
           <div className="mt-14 grid gap-8 lg:grid-cols-12">
             <Link to="/stories/$slug" params={{ slug: stories[0].slug }} className="group lg:col-span-7">
               <div className="overflow-hidden rounded-[2rem]">
-                <img src={stories[0].image} alt="" className="h-[460px] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                <Art v={stories[0].image} className={`h-[460px] w-full  transition duration-700 group-hover:scale-105`} />
               </div>
               <p className="eyebrow mt-6 text-purple">{stories[0].category} · {stories[0].date}</p>
               <h3 className="mt-3 text-3xl font-bold group-hover:text-purple">{stories[0].title}</h3>
@@ -248,7 +249,7 @@ function Home() {
             <div className="flex flex-col gap-6 lg:col-span-5">
               {stories.slice(1, 4).map((s) => (
                 <Link key={s.slug} to="/stories/$slug" params={{ slug: s.slug }} className="group flex gap-5 border-b pb-6">
-                  <img src={s.image} alt="" className="h-28 w-24 shrink-0 rounded-full object-cover transition group-hover:rounded-2xl" loading="lazy" />
+                  <Art v={s.image} className={`h-28 w-24 shrink-0 rounded-full  transition group-hover:rounded-2xl`} />
                   <div>
                     <p className="eyebrow text-coral">{s.category}</p>
                     <h3 className="mt-2 text-xl font-bold group-hover:text-purple">{s.title}</h3>

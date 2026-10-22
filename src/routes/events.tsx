@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useState } from "react";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
@@ -58,7 +59,7 @@ function Events() {
         </div>
       </section>
       <section className="relative mx-6 mb-24 overflow-hidden rounded-[2.5rem] md:mx-auto md:max-w-7xl">
-        <img src={images.joy} alt="A community member dancing" className="h-[420px] w-full object-cover" loading="lazy" />
+        <Art v={images.joy} className={`h-[420px] w-full `} />
         <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/90 p-10">
           <p className="font-display max-w-xl text-3xl font-bold text-cream md:text-4xl">Rest, dance, learn, gather. <span className="font-serif-i text-gold">Joy is our practice.</span></p>
         </div>

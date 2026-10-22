@@ -1,10 +1,6 @@
-import hero1 from "@/assets/hero-1.jpg";
-import portrait from "@/assets/portrait-2.jpg";
-import community from "@/assets/community.jpg";
-import mentor from "@/assets/mentor.jpg";
-import joy from "@/assets/joy.jpg";
 
-export const images = { hero1, portrait, community, mentor, joy };
+export const images = { hero1: 0, portrait: 1, community: 2, joy: 3, mentor: 4 };
+const { hero1, portrait, community, joy, mentor } = images;
 
 export type Tone = "purple" | "coral" | "blue" | "gold" | "orange" | "navy";
 

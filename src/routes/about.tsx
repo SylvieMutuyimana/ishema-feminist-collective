@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal, Marquee } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
@@ -41,7 +42,7 @@ function About() {
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
           <Reveal className="relative lg:col-span-5">
-            <img src={images.portrait} alt="Portrait of a gender non-conforming community member" className="blob-mask h-[540px] w-full object-cover" loading="lazy" />
+            <Art v={images.portrait} className={`blob-mask h-[540px] w-full `} />
             <div className="absolute -top-6 -right-6 h-32 w-32 text-purple"><Orbit className="animate-spin-slow h-full w-full" /></div>
           </Reveal>
           <Reveal className="lg:col-span-7 lg:pt-10" delay={120}>
@@ -169,7 +170,7 @@ function About() {
 
       {/* Where we work */}
       <section className="relative overflow-hidden">
-        <img src={images.community} alt="Community members gathered on a hillside" className="h-[560px] w-full object-cover" loading="lazy" />
+        <Art v={images.community} className={`h-[560px] w-full `} />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/90 to-navy/20" />
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-6 text-cream">
           <p className="eyebrow text-gold">Where we work</p>

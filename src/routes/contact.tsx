@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useState, type FormEvent } from "react";
 import { Arches } from "@/components/site/Arches";
 import { images } from "@/lib/content";
@@ -47,7 +48,7 @@ function Contact() {
           <p className="mt-6 text-lg text-muted-foreground">Whether you're seeking community, collaboration or information, we'd love to hear from you. We only ask for what we need to reply.</p>
           <div className="relative mt-12 h-72">
             <Arches className="absolute -top-10 left-0 w-full" />
-            <img src={images.hero1} alt="Two community members embracing" className="arch-mask absolute bottom-0 left-1/2 h-60 w-48 -translate-x-1/2 object-cover" loading="lazy" />
+            <Art v={images.hero1} className={`arch-mask absolute bottom-0 left-1/2 h-60 w-48 -translate-x-1/2 `} />
           </div>
           <div className="mt-8 rounded-[1.5rem] bg-card p-6 text-sm">
             <p className="font-bold">Other ways to reach us</p>

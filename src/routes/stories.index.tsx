@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useMemo, useState } from "react";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
@@ -52,7 +53,7 @@ function Stories() {
           {!feat && <p className="py-24 text-center text-xl text-muted-foreground">No stories match — try another word or category.</p>}
           {feat && (
             <Link to="/stories/$slug" params={{ slug: feat.slug }} className="group grid items-center gap-10 lg:grid-cols-2">
-              <div className="overflow-hidden rounded-[2.5rem]"><img src={feat.image} alt="" className="h-[480px] w-full object-cover transition duration-700 group-hover:scale-105" /></div>
+              <div className="overflow-hidden rounded-[2.5rem]"><Art v={feat.image} className={`h-[480px] w-full  transition duration-700 group-hover:scale-105`} /></div>
               <div>
                 <span className="rounded-full bg-coral px-3 py-1 text-xs font-bold uppercase tracking-widest text-cream">Featured</span>
                 <p className="eyebrow mt-6 text-purple">{feat.category} · {feat.date}</p>
@@ -66,7 +67,7 @@ function Stories() {
             {shown.map((s, i) => (
               <Reveal key={s.slug} delay={i * 80} className={i % 2 ? "sm:mt-20" : ""}>
                 <Link to="/stories/$slug" params={{ slug: s.slug }} className="group block">
-                  <div className={`overflow-hidden ${i % 2 ? "rounded-full" : "arch-mask"}`}><img src={s.image} alt="" className="h-80 w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy" /></div>
+                  <div className={`overflow-hidden ${i % 2 ? "rounded-full" : "arch-mask"}`}><Art v={s.image} className={`h-80 w-full  transition duration-700 group-hover:scale-110`} /></div>
                   <p className="eyebrow mt-5 text-coral">{s.category} · {s.date}</p>
                   <h3 className="mt-2 text-2xl font-bold group-hover:text-purple">{s.title}</h3>
                   <p className="mt-2 text-muted-foreground">{s.excerpt}</p>

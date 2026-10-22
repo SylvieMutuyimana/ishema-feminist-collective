@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { Arches } from "@/components/site/Arches";
 import { Reveal } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
@@ -45,7 +46,7 @@ function Program() {
           </div>
           <div className="relative lg:col-span-5">
             <Arches className="absolute -top-16 left-1/2 w-[120%] max-w-none -translate-x-1/2 opacity-80" />
-            <img src={f.image} alt="" className="arch-mask relative h-[420px] w-full object-cover" />
+            <Art v={f.image} className={`arch-mask relative h-[420px] w-full `} />
           </div>
         </div>
       </section>
@@ -88,7 +89,7 @@ function Program() {
             <p className="eyebrow text-coral">Related stories</p>
             {stories.slice(idx % 4, (idx % 4) + 2).map((s) => (
               <Link key={s.slug} to="/stories/$slug" params={{ slug: s.slug }} className="group mt-4 flex items-center gap-4 border-b py-4">
-                <img src={s.image} alt="" className="h-14 w-14 rounded-full object-cover" loading="lazy" />
+                <Art v={s.image} className={`h-14 w-14 rounded-full `} />
                 <span className="text-lg font-bold group-hover:text-purple">{s.title}</span>
               </Link>
             ))}
