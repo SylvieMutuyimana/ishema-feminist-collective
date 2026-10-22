@@ -44,8 +44,8 @@ export function SiteHeader() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
         <div className="mx-auto flex max-w-7xl items-stretch gap-2">
-          <Link to="/" aria-label="Ishema home" className={`flex items-center rounded-[1.4rem] border border-navy/10 bg-cream px-3 shadow-sm transition-all duration-500 ${scrolled ? "py-1" : "py-2"}`}>
-            <Logo className={scrolled ? "h-9" : "h-11"} />
+          <Link to="/" aria-label="Ishema home" className={`flex items-center rounded-[1.4rem] border border-navy/10 bg-cream px-3 shadow-sm transition-all duration-500 ${scrolled ? "py-0" : "py-0"}`}>
+            <Logo className={scrolled ? "h-11" : "h-14"} />
           </Link>
           <div className={`hidden flex-1 items-center overflow-hidden rounded-[1.4rem] bg-navy text-cream transition-all duration-500 md:flex ${scrolled ? "opacity-100" : "opacity-95"}`}>
             <span className="eyebrow shrink-0 border-r border-cream/15 px-5 text-gold">Now ✳</span>

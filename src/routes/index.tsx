@@ -51,8 +51,7 @@ function Home() {
 
           {/* Collage */}
           <div className="relative h-[520px] md:h-[620px] lg:col-span-6">
-            <Arches className="absolute -top-6 left-1/2 w-[110%] max-w-none -translate-x-1/2" />
-            <div className="arch-mask absolute bottom-0 left-1/2 h-[78%] w-[62%] -translate-x-1/2 overflow-hidden shadow-2xl">
+                        <div className="arch-mask absolute bottom-0 left-1/2 h-[92%] w-[66%] -translate-x-1/2 overflow-hidden shadow-2xl">
               <Art v={images.hero1} className={`h-full w-full `} />
             </div>
             <div className="animate-floaty absolute bottom-10 -left-2 h-44 w-36 overflow-hidden rounded-full border-4 border-cream shadow-xl md:h-56 md:w-44">
