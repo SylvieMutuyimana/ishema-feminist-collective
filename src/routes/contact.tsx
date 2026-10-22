@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useState, type FormEvent } from "react";
 import { Arches } from "@/components/site/Arches";
 import { images } from "@/lib/content";
@@ -26,9 +27,9 @@ function Contact() {
     const d = new FormData(e.currentTarget);
     const er: Record<string, string> = {};
     const email = String(d.get("email") || "");
-    if (!/^\S+@\S+\.\S+$/.test(email)) er.email = "Please enter a valid email.";
-    if (String(d.get("message") || "").trim().length < 10) er.message = "Please write at least a few words.";
-    if (!d.get("consent")) er.consent = "Please confirm consent so we can reply.";
+    if (!/^\S+@\S+\.\S+$/.test(email)) er["email"] = "Please enter a valid email.";
+    if (String(d.get("message") || "").trim().length < 10) er["message"] = "Please write at least a few words.";
+    if (!d.get("consent")) er["consent"] = "Please confirm consent so we can reply.";
     setErrors(er);
     if (Object.keys(er).length) return;
     setState("sending");
@@ -42,12 +43,12 @@ function Contact() {
       <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-pink/40 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-coral">Contact ✳ Privacy first</p>
+          <p className="eyebrow text-coral">Contact — Privacy first</p>
           <h1 className="animate-rise mt-5 text-4xl font-extrabold uppercase md:text-6xl">Let's connect with <span className="font-serif-i normal-case text-purple">intention.</span></h1>
           <p className="mt-6 text-lg text-muted-foreground">Whether you're seeking community, collaboration or information, we'd love to hear from you. We only ask for what we need to reply.</p>
           <div className="relative mt-12 h-72">
             <Arches className="absolute -top-10 left-0 w-full" />
-            <img src={images.hero1} alt="Two community members embracing" className="arch-mask absolute bottom-0 left-1/2 h-60 w-48 -translate-x-1/2 object-cover" loading="lazy" />
+            <Art v={images.hero1} className={`arch-mask absolute bottom-0 left-1/2 h-60 w-48 -translate-x-1/2 `} />
           </div>
           <div className="mt-8 rounded-[1.5rem] bg-card p-6 text-sm">
             <p className="font-bold">Other ways to reach us</p>
@@ -81,19 +82,19 @@ function Contact() {
               </div>
               <div>
                 <label htmlFor="email" className="mb-2 block text-sm font-semibold">Email</label>
-                <input id="email" name="email" type="email" maxLength={255} aria-invalid={!!errors.email} className={field} />
-                {errors.email && <p className="mt-2 text-sm text-destructive">{errors.email}</p>}
+                <input id="email" name="email" type="email" maxLength={255} aria-invalid={!!errors["email"]} className={field} />
+                {errors["email"] && <p className="mt-2 text-sm text-destructive">{errors["email"]}</p>}
               </div>
               <div>
                 <label htmlFor="message" className="mb-2 block text-sm font-semibold">Message</label>
-                <textarea id="message" name="message" rows={5} maxLength={2000} aria-invalid={!!errors.message} className={field} />
-                {errors.message && <p className="mt-2 text-sm text-destructive">{errors.message}</p>}
+                <textarea id="message" name="message" rows={5} maxLength={2000} aria-invalid={!!errors["message"]} className={field} />
+                {errors["message"] && <p className="mt-2 text-sm text-destructive">{errors["message"]}</p>}
               </div>
               <label className="flex gap-3 text-sm text-muted-foreground">
                 <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-purple" />
                 I consent to Ishema using these details only to respond to my message. We never ask about your sexual orientation or gender identity here.
               </label>
-              {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}
+              {errors["consent"] && <p className="text-sm text-destructive">{errors["consent"]}</p>}
               <button disabled={state === "sending"} className="w-full rounded-full bg-navy py-4 font-bold text-cream transition hover:bg-purple disabled:opacity-60">
                 {state === "sending" ? "Sending…" : "Send message →"}
               </button>

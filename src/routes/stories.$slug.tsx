@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { useState } from "react";
 import { Star } from "@/components/site/Arches";
 import { stories } from "@/lib/content";
@@ -39,7 +40,7 @@ function Article() {
         <p className="mt-5 text-sm text-muted-foreground">By the Ishema Collective · Sample article</p>
       </header>
       <div className="mx-auto mt-12 max-w-6xl px-6">
-        <img src={s.image} alt="" className="arch-mask h-[520px] w-full object-cover" />
+        <Art v={s.image} className={`arch-mask h-[520px] w-full `} />
       </div>
       <div className="mx-auto max-w-2xl px-6 py-20 text-lg leading-relaxed">
         <p className="first-letter:font-display first-letter:float-left first-letter:mr-3 first-letter:text-7xl first-letter:font-extrabold first-letter:leading-none first-letter:text-coral">
@@ -68,7 +69,7 @@ function Article() {
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {related.map((r) => (
               <Link key={r.slug} to="/stories/$slug" params={{ slug: r.slug }} className="group">
-                <img src={r.image} alt="" className="h-56 w-full rounded-[2rem] object-cover transition group-hover:rounded-[6rem]" loading="lazy" />
+                <Art v={r.image} className={`h-56 w-full rounded-[2rem]  transition group-hover:rounded-[6rem]`} />
                 <p className="eyebrow mt-4 text-coral">{r.category}</p>
                 <h3 className="mt-2 text-xl font-bold group-hover:text-purple">{r.title}</h3>
               </Link>

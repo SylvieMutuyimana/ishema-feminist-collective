@@ -29,7 +29,7 @@ function Resources() {
 
   return (
     <>
-      <PageHero tone="bg-gold" eyebrow="Library ✳ Demo records" title={<>Knowledge to learn, <span className="font-serif-i normal-case">share,</span> and grow.</>} intro="These are demonstration entries for layout only — real publications will be added by the collective.">
+      <PageHero tone="bg-gold" eyebrow="Library — Demo records" title={<>Knowledge to learn, <span className="font-serif-i normal-case">share,</span> and grow.</>} intro="These are demonstration entries for layout only — real publications will be added by the collective.">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the library…" aria-label="Search resources" className="mt-10 w-full max-w-lg rounded-full border-2 border-navy bg-cream px-6 py-4" />
       </PageHero>
       <section className="py-16">

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { Arches } from "@/components/site/Arches";
 import { Reveal } from "@/components/site/Reveal";
-import { FinalCta } from "@/components/site/FinalCta";
 import { focusAreas, resources, stories, toneBg } from "@/lib/content";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -31,7 +31,7 @@ function Program() {
   const { slug } = Route.useLoaderData();
   const f = focusAreas.find((x) => x.slug === slug)!;
   const idx = focusAreas.indexOf(f);
-  const next = focusAreas[(idx + 1) % focusAreas.length];
+  const next = focusAreas[(idx + 1) % focusAreas.length]!;
 
   return (
     <>
@@ -45,7 +45,7 @@ function Program() {
           </div>
           <div className="relative lg:col-span-5">
             <Arches className="absolute -top-16 left-1/2 w-[120%] max-w-none -translate-x-1/2 opacity-80" />
-            <img src={f.image} alt="" className="arch-mask relative h-[420px] w-full object-cover" />
+            <Art v={f.image} className={`arch-mask relative h-[420px] w-full `} />
           </div>
         </div>
       </section>
@@ -74,35 +74,12 @@ function Program() {
         </div>
       </section>
 
-      <section className="bg-card py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2">
-          <div>
-            <p className="eyebrow text-blue">Related resources</p>
-            {resources.slice(idx % 3, (idx % 3) + 2).map((r) => (
-              <Link key={r.title} to="/resources" className="group mt-4 flex items-center justify-between border-b py-4">
-                <span className="text-lg font-bold group-hover:text-purple">{r.title}</span><span className="text-xs text-muted-foreground">{r.size}</span>
-              </Link>
-            ))}
-          </div>
-          <div>
-            <p className="eyebrow text-coral">Related stories</p>
-            {stories.slice(idx % 4, (idx % 4) + 2).map((s) => (
-              <Link key={s.slug} to="/stories/$slug" params={{ slug: s.slug }} className="group mt-4 flex items-center gap-4 border-b py-4">
-                <img src={s.image} alt="" className="h-14 w-14 rounded-full object-cover" loading="lazy" />
-                <span className="text-lg font-bold group-hover:text-purple">{s.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <Link to="/work/$slug" params={{ slug: next.slug }} className={`group block py-16 ${toneBg[next.tone]}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
           <div><p className="eyebrow opacity-80">Next focus area</p><p className="font-display mt-2 text-3xl font-extrabold uppercase md:text-5xl">{next.title}</p></div>
           <span className="text-5xl transition group-hover:translate-x-3">→</span>
         </div>
       </Link>
-      <FinalCta />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Art } from "@/components/site/Art";
 import { PageHero } from "@/components/site/Layout";
-import { Reveal, Marquee } from "@/components/site/Reveal";
-import { FinalCta } from "@/components/site/FinalCta";
+import { Reveal } from "@/components/site/Reveal";
 import { Orbit, Star } from "@/components/site/Arches";
 import { images, regions } from "@/lib/content";
 
@@ -32,7 +32,7 @@ function About() {
   return (
     <>
       <PageHero
-        eyebrow="About ✳ Who we are"
+        eyebrow="About — Who we are"
         title={<>Centring our <span className="font-serif-i normal-case text-purple">voices</span>, our lives, our <span className="text-dawn">power.</span></>}
         intro="Ishema is grounded in the culture and lived experiences of Lesbian, Bisexual, Queer and Gender Non-Conforming people in Rwanda."
       />
@@ -41,20 +41,20 @@ function About() {
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
           <Reveal className="relative lg:col-span-5">
-            <img src={images.portrait} alt="Portrait of a gender non-conforming community member" className="blob-mask h-[540px] w-full object-cover" loading="lazy" />
+            <Art v={images.portrait} className={`blob-mask h-[540px] w-full `} />
             <div className="absolute -top-6 -right-6 h-32 w-32 text-purple"><Orbit className="animate-spin-slow h-full w-full" /></div>
           </Reveal>
           <Reveal className="lg:col-span-7 lg:pt-10" delay={120}>
             <p className="eyebrow text-coral">Our story</p>
             <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-5xl">We came together to fill a <span className="font-serif-i normal-case text-coral">gap.</span></h2>
             <p className="mt-8 text-lg leading-relaxed">
-              Recognising a significant gap in representation, advocacy and support specifically for LBQGNC individuals, we created a space that centres our voices, experiences and needs.
+              Ishema is Kinyarwanda for pride. Founded in August 2024 after years of quiet frustration and scattered conversations, we came together recognising a significant gap in representation, advocacy and support specifically for LBQGNC individuals, we created a space that centres our voices, experiences and needs.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               We are a diverse network dedicated to promoting health, inclusivity and equity — driven by a shared mission to address the unique, often overlooked challenges our community faces, even within Rwanda's wider LGBTQ community.
             </p>
             <div className="mt-10 grid grid-cols-3 gap-4 border-t pt-8">
-              {[["5", "regions"], ["6", "focus areas"], ["1", "movement"]].map(([n, l]) => (
+              {[["2024", "founded"], ["8", "founding members"], ["5", "regions"]].map(([n, l]) => (
                 <div key={l}><p className="font-display text-4xl font-extrabold text-purple">{n}</p><p className="text-sm text-muted-foreground">{l}</p></div>
               ))}
             </div>
@@ -106,8 +106,6 @@ function About() {
         </div>
       </section>
 
-      <div className="bg-coral text-cream"><Marquee words={["Love", "Acceptance", "Empowerment", "Equity", "Dignity"]} /></div>
-
       {/* Objectives */}
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
@@ -125,21 +123,6 @@ function About() {
           </div>
         </div>
       </section>
-
-      {/* Values */}
-      <section className="bg-card py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal><p className="eyebrow text-coral">What holds us</p><h2 className="mt-4 text-3xl font-extrabold uppercase md:text-5xl">Our values</h2></Reveal>
-          <div className="mt-12 flex flex-wrap gap-3">
-            {[["Care", "bg-coral text-cream"], ["Solidarity", "bg-navy text-cream"], ["Belonging", "bg-gold"], ["Joy", "bg-pink"], ["Visibility", "bg-purple text-cream"], ["Justice", "bg-blue text-cream"], ["Collective leadership", "bg-orange text-cream"], ["Equality", "border-2 border-navy"]].map(([v, c], i) => (
-              <Reveal key={v} delay={i * 50}>
-                <span className={`inline-block rounded-full px-7 py-4 font-display text-xl font-bold uppercase transition hover:-rotate-3 hover:scale-105 md:text-2xl ${c}`}>{v}</span>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How we organise */}
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
@@ -167,20 +150,7 @@ function About() {
         </div>
       </section>
 
-      {/* Where we work */}
-      <section className="relative overflow-hidden">
-        <img src={images.community} alt="Community members gathered on a hillside" className="h-[560px] w-full object-cover" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 to-navy/20" />
-        <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-6 text-cream">
-          <p className="eyebrow text-gold">Where we work</p>
-          <h2 className="mt-4 max-w-xl text-3xl font-extrabold uppercase md:text-5xl">With and through organisations across Rwanda.</h2>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {regions.map((r) => <span key={r} className="rounded-full border border-cream/40 px-5 py-2 text-sm font-bold backdrop-blur">{r}</span>)}
-          </div>
-        </div>
-      </section>
-
-      <FinalCta />
+      
     </>
   );
 }

@@ -1,4 +1,8 @@
 # Roadmap
 - [x] Homepage
-- [ ] Redesign top navigation
-- [ ] About, Work, program pages, Stories, article, Resources, Events, Opportunities, Contact
+- [x] Redesign top navigation
+- [x] About, Work, program pages, Stories, article, Resources, Events, Opportunities, Contact
+- [x] Satoshi font everywhere
+- [x] Replace photos with graphics
+- [x] Trim repetitive/long content
+- [x] Less "AI-made" look
