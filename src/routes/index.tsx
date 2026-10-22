@@ -184,13 +184,13 @@ function Home() {
             <Link to="/stories" className="rounded-full border-2 border-navy px-6 py-3 text-sm font-bold transition hover:bg-navy hover:text-cream">View All Stories</Link>
           </Reveal>
           <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            <Link to="/stories/$slug" params={{ slug: stories[0].slug }} className="group lg:col-span-7">
+            <Link to="/stories/$slug" params={{ slug: stories[0]!.slug }} className="group lg:col-span-7">
               <div className="overflow-hidden rounded-[2rem]">
-                <Art v={stories[0].image} className={`h-[460px] w-full  transition duration-700 group-hover:scale-105`} />
+                <Art v={stories[0]!.image} className={`h-[460px] w-full  transition duration-700 group-hover:scale-105`} />
               </div>
-              <p className="eyebrow mt-6 text-purple">{stories[0].category} · {stories[0].date}</p>
-              <h3 className="mt-3 text-3xl font-bold group-hover:text-purple">{stories[0].title}</h3>
-              <p className="mt-2 text-muted-foreground">{stories[0].excerpt}</p>
+              <p className="eyebrow mt-6 text-purple">{stories[0]!.category} · {stories[0]!.date}</p>
+              <h3 className="mt-3 text-3xl font-bold group-hover:text-purple">{stories[0]!.title}</h3>
+              <p className="mt-2 text-muted-foreground">{stories[0]!.excerpt}</p>
             </Link>
             <div className="flex flex-col gap-6 lg:col-span-5">
               {stories.slice(1, 4).map((s) => (
