@@ -24,7 +24,7 @@ function Opps() {
   const [t, setT] = useState("All");
   const [sel, setSel] = useState<number | null>(null);
   const list = opportunities.filter((o) => t === "All" || o.type === t);
-  const feat = opportunities[0];
+  const feat = opportunities[0]!;
   return (
     <>
       <PageHero tone="bg-purple text-cream" eyebrow="Board — Demonstration listings" title={<>Open doors. <span className="font-serif-i normal-case text-gold">Shared</span> futures.</>} />

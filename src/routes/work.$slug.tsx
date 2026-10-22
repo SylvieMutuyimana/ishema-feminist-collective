@@ -31,7 +31,7 @@ function Program() {
   const { slug } = Route.useLoaderData();
   const f = focusAreas.find((x) => x.slug === slug)!;
   const idx = focusAreas.indexOf(f);
-  const next = focusAreas[(idx + 1) % focusAreas.length];
+  const next = focusAreas[(idx + 1) % focusAreas.length]!;
 
   return (
     <>
