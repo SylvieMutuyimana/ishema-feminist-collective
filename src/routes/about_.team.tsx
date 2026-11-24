@@ -23,6 +23,17 @@ const groups = [
   ["Mobilization Committee", "Outreach, partnerships and community engagement across five regions.", "bg-gold text-navy", "rounded-[2rem_8rem_2rem_2rem]"],
 ];
 
+const founders = [
+  ["G.I.", "she/her", "bg-purple text-cream"],
+  ["S.I.", "she/her", "bg-coral text-cream"],
+  ["A.I.", "they/them", "bg-gold text-navy"],
+  ["S.M.", "she/her", "bg-blue text-cream"],
+  ["E.U.", "they/them", "bg-orange text-cream"],
+  ["M.M.", "they/them", "bg-pink text-navy"],
+  ["C.B.", "she/her", "bg-navy text-cream"],
+  ["J.U.", "she/her", "bg-purple text-cream"],
+];
+
 function Team() {
   return (
     <>
@@ -43,6 +54,23 @@ function Team() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+      <section className="pb-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <p className="eyebrow text-coral">Since 2024</p>
+            <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-5xl">Founding <span className="font-serif-i normal-case text-purple">members</span></h2>
+            <p className="mt-4 max-w-xl text-muted-foreground">Shown by initials to protect their privacy.</p>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {founders.map(([n, p, c], i) => (
+              <Reveal key={n + i} delay={i * 60} className="flex flex-col items-center text-center">
+                <div className={`flex aspect-square w-full max-w-[180px] items-center justify-center rounded-full font-display text-3xl font-extrabold transition hover:rotate-6 md:text-4xl ${c} ${i % 2 ? "sm:mt-8" : ""}`}>{n}</div>
+                <p className="mt-3 text-sm text-muted-foreground">{p}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>
