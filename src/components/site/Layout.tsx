@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import logo from "@/assets/ifc_logo.jpg.asset.json";
 import { Arches } from "./Arches";
 import { images } from "@/lib/content";
+import { SOCIAL_CHANNELS } from "@/lib/social";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -13,6 +14,7 @@ const nav = [
   { to: "/resources", label: "Resources" },
   { to: "/events", label: "Events" },
   { to: "/opportunities", label: "Opportunities" },
+  { to: "/visibility", label: "Online Visibility" },
 ] as const;
 
 export function Logo({ className = "h-12" }: { className?: string }) {
@@ -22,7 +24,7 @@ export function Logo({ className = "h-12" }: { className?: string }) {
 const menuImages = [images.hero1, images.portrait, images.community, images.joy, images.mentor, images.hero1, images.community, images.portrait];
 const menuTones = ["text-coral", "text-gold", "text-pink", "text-gold", "text-coral", "text-pink", "text-gold", "text-coral"];
 
-export function SiteHeader() {
+export function SiteHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -109,7 +111,7 @@ export function SiteHeader() {
                   activeOptions={{ exact: n.to === "/" }}
                   activeProps={{ className: "text-gold" }}
                 >
-                  <span className={`font-serif-i text-sm normal-case ${menuTones[i]}`}>0{i + 1}</span>
+                  <span className={`font-serif-i text-sm normal-case ${menuTones[i % menuTones.length]}`}>{String(i + 1).padStart(2, "0")}</span>
                   <span className="transition duration-300 group-hover:translate-x-3 group-hover:italic">{n.label}</span>
                   <span className="ml-auto text-lg opacity-0 transition group-hover:opacity-100">↗</span>
                 </Link>
@@ -118,10 +120,17 @@ export function SiteHeader() {
                   <span className="text-pink">↳</span> Our Team
                 </Link>
               )] : [el])}
+              <Link
+                to={isSignedIn ? "/staff" : "/auth"}
+                onClick={() => setOpen(false)}
+                className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-cream/25 px-5 py-2 text-xs font-bold uppercase tracking-widest text-gold transition hover:bg-cream hover:text-navy"
+              >
+                {isSignedIn ? "Staff Dashboard →" : "Staff Sign In →"}
+              </Link>
             </nav>
             <div className="relative hidden h-[480px] lg:col-span-5 lg:block">
               {menuImages.map((src, i) => (
-                <Art v={src} className={`arch-mask absolute inset-0 h-full w-full  transition duration-700 ${hover === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`} />
+                <Art key={i} v={src} className={`arch-mask absolute inset-0 h-full w-full  transition duration-700 ${hover % menuImages.length === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`} />
               ))}
               <span className="absolute -bottom-4 -left-4 rounded-full bg-coral px-5 py-2 text-xs font-bold uppercase tracking-widest">Rooted ✳ Rising</span>
             </div>
@@ -132,7 +141,7 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ isSignedIn = false }: { isSignedIn?: boolean }) {
   return (
     <footer className="relative overflow-hidden bg-navy text-cream">
       <div className="mx-auto max-w-7xl px-6 pt-20 pb-10">
@@ -159,8 +168,10 @@ export function SiteFooter() {
               <li><a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a></li>
               <li>Kigali, Rwanda</li>
               <li className="flex gap-4 pt-2">
-                {["Instagram", "X", "LinkedIn"].map((s) => (
-                  <a key={s} href="#" className="link-u text-sm">{s}</a>
+                {SOCIAL_CHANNELS.map((s) => (
+                  <a key={s.id} href={s.url} target="_blank" rel="noreferrer noopener" className="link-u text-sm">
+                    {s.name} ({s.handle}) ↗
+                  </a>
                 ))}
               </li>
             </ul>
@@ -169,7 +180,12 @@ export function SiteFooter() {
         <p className="font-display mt-20 text-center text-[13vw] font-extrabold leading-none tracking-tighter text-dawn md:text-[9rem]">ishema.</p>
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row">
           <span>© {new Date().getFullYear()} Ishema Feminist Collective</span>
-          <Link to="/contact" className="link-u">Privacy Policy</Link>
+          <div className="flex items-center gap-5">
+            <Link to={isSignedIn ? "/staff" : "/auth"} className="link-u text-gold">
+              {isSignedIn ? "Staff Dashboard" : "Staff Sign In"}
+            </Link>
+            <Link to="/contact" className="link-u">Privacy Policy</Link>
+          </div>
         </div>
       </div>
     </footer>

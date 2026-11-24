@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Art } from "@/components/site/Art";
 import { Arches, Orbit, Star } from "@/components/site/Arches";
 import { Marquee, Reveal } from "@/components/site/Reveal";
 import { FinalCta } from "@/components/site/FinalCta";
-import { focusAreas, images, regions, stories, toneBg } from "@/lib/content";
+import { InstagramPreviewSection } from "@/components/site/InstagramPreview";
+import { focusAreas, images, regions, toneBg } from "@/lib/content";
+import { socialPostsQueryOptions, storiesQueryOptions } from "@/lib/public.functions";
 
 export const Route = createFileRoute("/")({
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(storiesQueryOptions()),
+      context.queryClient.ensureQueryData(socialPostsQueryOptions()),
+    ]);
+  },
   head: () => ({
     meta: [
       { title: "Ishema Feminist Collective — Rooted in Community. Rising in Power." },
@@ -22,6 +31,10 @@ export const Route = createFileRoute("/")({
 const bento = ["md:col-span-7 md:row-span-2", "md:col-span-5", "md:col-span-5", "md:col-span-4", "md:col-span-4", "md:col-span-4"];
 
 function Home() {
+  const { data: stories } = useSuspenseQuery(storiesQueryOptions());
+  const { data: socialPosts } = useSuspenseQuery(socialPostsQueryOptions());
+  const lead = stories[0];
+
   return (
     <>
       {/* HERO */}
@@ -183,27 +196,51 @@ function Home() {
             </div>
             <Link to="/stories" className="rounded-full border-2 border-navy px-6 py-3 text-sm font-bold transition hover:bg-navy hover:text-cream">View All Stories</Link>
           </Reveal>
-          <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            <Link to="/stories/$slug" params={{ slug: stories[0]!.slug }} className="group lg:col-span-7">
-              <div className="overflow-hidden rounded-[2rem]">
-                <Art v={stories[0]!.image} className={`h-[460px] w-full  transition duration-700 group-hover:scale-105`} />
+          {lead ? (
+            <div className="mt-14 grid gap-8 lg:grid-cols-12">
+              <Link to="/stories/$slug" params={{ slug: lead.slug }} className="group lg:col-span-7">
+                <div className="overflow-hidden rounded-[2rem]">
+                  <Art v={lead.art} className={`h-[460px] w-full  transition duration-700 group-hover:scale-105`} />
+                </div>
+                <p className="eyebrow mt-6 text-purple">{lead.category} · {lead.date_label}</p>
+                <h3 className="mt-3 text-3xl font-bold group-hover:text-purple">{lead.title}</h3>
+                <p className="mt-2 text-muted-foreground">{lead.excerpt}</p>
+              </Link>
+              <div className="flex flex-col gap-6 lg:col-span-5">
+                {stories.slice(1, 4).map((s) => (
+                  <Link key={s.id} to="/stories/$slug" params={{ slug: s.slug }} className="group flex gap-5 border-b pb-6">
+                    <Art v={s.art} className={`h-28 w-24 shrink-0 rounded-full  transition group-hover:rounded-2xl`} />
+                    <div>
+                      <p className="eyebrow text-coral">{s.category}</p>
+                      <h3 className="mt-2 text-xl font-bold group-hover:text-purple">{s.title}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground">{s.date_label}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
-              <p className="eyebrow mt-6 text-purple">{stories[0]!.category} · {stories[0]!.date}</p>
-              <h3 className="mt-3 text-3xl font-bold group-hover:text-purple">{stories[0]!.title}</h3>
-              <p className="mt-2 text-muted-foreground">{stories[0]!.excerpt}</p>
-            </Link>
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              {stories.slice(1, 4).map((s) => (
-                <Link key={s.slug} to="/stories/$slug" params={{ slug: s.slug }} className="group flex gap-5 border-b pb-6">
-                  <Art v={s.image} className={`h-28 w-24 shrink-0 rounded-full  transition group-hover:rounded-2xl`} />
-                  <div>
-                    <p className="eyebrow text-coral">{s.category}</p>
-                    <h3 className="mt-2 text-xl font-bold group-hover:text-purple">{s.title}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">{s.date}</p>
-                  </div>
-                </Link>
-              ))}
             </div>
+          ) : (
+            <p className="mt-10 text-muted-foreground">Stories coming soon.</p>
+          )}
+        </div>
+      </section>
+
+      {/* SOCIAL MEDIA & INSTAGRAM PREVIEW */}
+      <section className="bg-card py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow text-purple">06 — On social media</p>
+              <h2 className="mt-4 text-4xl font-extrabold uppercase md:text-5xl">
+                Follow <span className="font-serif-i normal-case text-coral">@ishema_feminist</span>
+              </h2>
+            </div>
+            <Link to="/visibility" className="rounded-full border-2 border-navy px-6 py-3 text-sm font-bold transition hover:bg-navy hover:text-cream">
+              Online Visibility →
+            </Link>
+          </Reveal>
+          <div className="mt-12">
+            <InstagramPreviewSection posts={socialPosts} compact />
           </div>
         </div>
       </section>

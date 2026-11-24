@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
-import { resources, toneBg } from "@/lib/content";
+import { toneBg, type Tone } from "@/lib/content";
+import { resourcesQueryOptions } from "@/lib/public.functions";
+import { isSafeHttpUrl } from "@/lib/social";
 
 export const Route = createFileRoute("/resources")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(resourcesQueryOptions()),
   head: () => ({
     meta: [
       { title: "Resources — Ishema Feminist Collective" },
@@ -21,15 +25,16 @@ export const Route = createFileRoute("/resources")({
 const types = ["All", "Reports", "Publications", "Guides", "Learning Materials", "Toolkits"];
 
 function Resources() {
+  const { data: resources } = useSuspenseQuery(resourcesQueryOptions());
   const [q, setQ] = useState("");
   const [t, setT] = useState("All");
   const [open, setOpen] = useState<string | null>(null);
   const list = resources.filter((r) => (t === "All" || r.type === t) && r.title.toLowerCase().includes(q.toLowerCase()));
-  const sel = resources.find((r) => r.title === open);
+  const sel = resources.find((r) => r.id === open);
 
   return (
     <>
-      <PageHero tone="bg-gold" eyebrow="Library — Demo records" title={<>Knowledge to learn, <span className="font-serif-i normal-case">share,</span> and grow.</>} intro="These are demonstration entries for layout only — real publications will be added by the collective.">
+      <PageHero tone="bg-gold" eyebrow="Resource Library" title={<>Knowledge to learn, <span className="font-serif-i normal-case">share,</span> and grow.</>} intro="Guides, toolkits, reports and learning materials shared by the collective.">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the library…" aria-label="Search resources" className="mt-10 w-full max-w-lg rounded-full border-2 border-navy bg-cream px-6 py-4" />
       </PageHero>
       <section className="py-16">
@@ -41,19 +46,22 @@ function Resources() {
             <div className="py-24 text-center"><p className="font-display text-3xl font-bold">Nothing here yet.</p><p className="mt-2 text-muted-foreground">Try a different search or category.</p></div>
           ) : (
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((r, i) => (
-                <Reveal key={r.title} delay={i * 60}>
-                  <button onClick={() => setOpen(r.title)} className="group block w-full text-left">
-                    <div className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[0.5rem_2.5rem_2.5rem_0.5rem] p-8 shadow-lg transition duration-500 group-hover:-rotate-2 group-hover:-translate-y-2 ${toneBg[r.tone]}`}>
-                      <div className="absolute inset-y-0 left-0 w-3 bg-navy/20" />
-                      <p className="eyebrow opacity-80">{r.type}</p>
-                      <div className="absolute -right-10 top-1/3 h-40 w-40 rounded-full border-[16px] border-current opacity-15" />
-                      <h3 className="font-display text-3xl font-extrabold uppercase leading-tight">{r.title}</h3>
-                      <p className="text-sm opacity-80">{r.size}</p>
-                    </div>
-                  </button>
-                </Reveal>
-              ))}
+              {list.map((r, i) => {
+                const bg = toneBg[(r.tone as Tone) in toneBg ? (r.tone as Tone) : "purple"];
+                return (
+                  <Reveal key={r.id} delay={i * 60}>
+                    <button onClick={() => setOpen(r.id)} className="group block w-full text-left">
+                      <div className={`relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[0.5rem_2.5rem_2.5rem_0.5rem] p-8 shadow-lg transition duration-500 group-hover:-rotate-2 group-hover:-translate-y-2 ${bg}`}>
+                        <div className="absolute inset-y-0 left-0 w-3 bg-navy/20" />
+                        <p className="eyebrow opacity-80">{r.type}</p>
+                        <div className="absolute -right-10 top-1/3 h-40 w-40 rounded-full border-[16px] border-current opacity-15" />
+                        <h3 className="font-display text-3xl font-extrabold uppercase leading-tight">{r.title}</h3>
+                        <p className="text-sm opacity-80">{r.size_label}</p>
+                      </div>
+                    </button>
+                  </Reveal>
+                );
+              })}
             </div>
           )}
         </div>
@@ -63,9 +71,13 @@ function Resources() {
           <div className="w-full max-w-lg rounded-[2rem] bg-cream p-10" onClick={(e) => e.stopPropagation()}>
             <p className="eyebrow text-purple">{sel.type}</p>
             <h2 className="mt-3 text-3xl font-extrabold">{sel.title}</h2>
-            <p className="mt-4 text-muted-foreground">Demonstration record. A description and downloadable file will appear here once published.</p>
+            <p className="mt-4 text-muted-foreground">{sel.description || "Published by Ishema Feminist Collective."}</p>
             <div className="mt-8 flex gap-3">
-              <button disabled className="cursor-not-allowed rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream opacity-50">Download (coming soon)</button>
+              {isSafeHttpUrl(sel.file_url) ? (
+                <a href={sel.file_url} target="_blank" rel="noreferrer noopener" className="rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream hover:bg-purple">Open / Download ↗</a>
+              ) : (
+                <button disabled className="cursor-not-allowed rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream opacity-50">File coming soon</button>
+              )}
               <button onClick={() => setOpen(null)} className="rounded-full border border-navy/20 px-6 py-3 text-sm font-bold">Close</button>
             </div>
           </div>

@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Art } from "@/components/site/Art";
 import { useState, type FormEvent } from "react";
 import { Arches } from "@/components/site/Arches";
 import { images } from "@/lib/content";
+import { submitContactFn } from "@/lib/public.functions";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -19,21 +22,33 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const submitContact = useServerFn(submitContactFn);
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const d = new FormData(form);
     const er: Record<string, string> = {};
-    const email = String(d.get("email") || "");
+    const email = String(d.get("email") || "").trim();
+    const message = String(d.get("message") || "").trim();
+    const name = String(d.get("name") || "").trim();
+    const topic = String(d.get("type") || "General");
     if (!/^\S+@\S+\.\S+$/.test(email)) er["email"] = "Please enter a valid email.";
-    if (String(d.get("message") || "").trim().length < 10) er["message"] = "Please write at least a few words.";
+    if (message.length < 10) er["message"] = "Please write at least a few words.";
     if (!d.get("consent")) er["consent"] = "Please confirm consent so we can reply.";
     setErrors(er);
     if (Object.keys(er).length) return;
     setState("sending");
-    setTimeout(() => setState("done"), 900);
+    try {
+      await submitContact({ data: { topic, name, email, message, consent: true } });
+      form.reset();
+      setState("done");
+    } catch (err) {
+      setState("idle");
+      setErrors({ form: err instanceof Error ? err.message : "Could not send message. Please try again." });
+    }
   }
 
   const field = "w-full rounded-2xl border border-input bg-background px-5 py-4 transition focus:border-purple focus:outline-none";
@@ -52,7 +67,10 @@ function Contact() {
           </div>
           <div className="mt-8 rounded-[1.5rem] bg-card p-6 text-sm">
             <p className="font-bold">Other ways to reach us</p>
-            <p className="mt-2 text-muted-foreground"><a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a> · approved social channels</p>
+            <p className="mt-2 text-muted-foreground">
+              <a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a>{" · "}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="link-u">Instagram {INSTAGRAM_HANDLE} ↗</a>
+            </p>
           </div>
         </div>
 
@@ -60,7 +78,7 @@ function Contact() {
           {state === "done" ? (
             <div className="flex h-full min-h-[500px] flex-col items-center justify-center rounded-[2.5rem] bg-purple p-10 text-center text-cream">
               <p className="font-serif-i text-6xl text-gold">Thank you.</p>
-              <p className="mt-4 max-w-sm text-cream/85">Your message has been received. We'll respond with care. (Demo — messages aren't sent yet.)</p>
+              <p className="mt-4 max-w-sm text-cream/85">Your message has been saved for the Ishema team. We'll respond with care.</p>
               <button onClick={() => setState("idle")} className="mt-8 rounded-full border border-cream/40 px-6 py-3 text-sm font-bold">Send another</button>
             </div>
           ) : (
@@ -95,6 +113,7 @@ function Contact() {
                 I consent to Ishema using these details only to respond to my message. We never ask about your sexual orientation or gender identity here.
               </label>
               {errors["consent"] && <p className="text-sm text-destructive">{errors["consent"]}</p>}
+              {errors["form"] && <p className="text-sm font-medium text-destructive">{errors["form"]}</p>}
               <button disabled={state === "sending"} className="w-full rounded-full bg-navy py-4 font-bold text-cream transition hover:bg-purple disabled:opacity-60">
                 {state === "sending" ? "Sending…" : "Send message →"}
               </button>
