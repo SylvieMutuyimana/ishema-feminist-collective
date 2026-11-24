@@ -103,7 +103,7 @@ function StaffDashboard() {
   }
 
   const d = dataQ.data;
-  const tabs: { id: Tab; label: string; count?: number }[] = [
+  const tabs: { id: Tab; label: string; count: number | undefined }[] = [
     { id: "stories", label: "Stories", count: d?.stories.length },
     { id: "events", label: "Events", count: d?.events.length },
     { id: "resources", label: "Resources", count: d?.resources.length },
@@ -151,7 +151,7 @@ function StaffDashboard() {
                 </div>
                 {editing?.kind === "stories" && (
                   <StoryEditor
-                    initial={editing.item as Parameters<typeof StoryEditor>[0]["initial"]}
+                    initial={(editing.item as Parameters<typeof StoryEditor>[0]["initial"]) ?? null}
                     onCancel={() => setEditing(null)}
                     onSave={async (v) => { await saveStory({ data: v }); toast.success("Story saved."); await refreshAll(); }}
                   />
@@ -181,7 +181,7 @@ function StaffDashboard() {
                 </div>
                 {editing?.kind === "events" && (
                   <EventEditor
-                    initial={editing.item as Parameters<typeof EventEditor>[0]["initial"]}
+                    initial={(editing.item as Parameters<typeof EventEditor>[0]["initial"]) ?? null}
                     onCancel={() => setEditing(null)}
                     onSave={async (v) => { await saveEvent({ data: v }); toast.success("Event saved."); await refreshAll(); }}
                   />
@@ -211,7 +211,7 @@ function StaffDashboard() {
                 </div>
                 {editing?.kind === "resources" && (
                   <ResourceEditor
-                    initial={editing.item as Parameters<typeof ResourceEditor>[0]["initial"]}
+                    initial={(editing.item as Parameters<typeof ResourceEditor>[0]["initial"]) ?? null}
                     onCancel={() => setEditing(null)}
                     onSave={async (v) => { await saveResource({ data: v }); toast.success("Resource saved."); await refreshAll(); }}
                   />
@@ -241,7 +241,7 @@ function StaffDashboard() {
                 </div>
                 {editing?.kind === "opportunities" && (
                   <OpportunityEditor
-                    initial={editing.item as Parameters<typeof OpportunityEditor>[0]["initial"]}
+                    initial={(editing.item as Parameters<typeof OpportunityEditor>[0]["initial"]) ?? null}
                     onCancel={() => setEditing(null)}
                     onSave={async (v) => { await saveOpportunity({ data: v }); toast.success("Opportunity saved."); await refreshAll(); }}
                   />
@@ -274,7 +274,7 @@ function StaffDashboard() {
                 </div>
                 {editing?.kind === "social" && (
                   <SocialPostEditor
-                    initial={editing.item as Parameters<typeof SocialPostEditor>[0]["initial"]}
+                    initial={(editing.item as Parameters<typeof SocialPostEditor>[0]["initial"]) ?? null}
                     onCancel={() => setEditing(null)}
                     onSave={async (v) => { await saveSocialPost({ data: v }); toast.success("Social post saved."); await refreshAll(); }}
                   />

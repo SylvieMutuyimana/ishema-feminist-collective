@@ -3,12 +3,14 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-async function assertAdmin(
-  supabase: Parameters<Parameters<typeof requireSupabaseAuth.server>[0]>[0] extends never
-    ? never
-    : { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" | "user" }) => Promise<{ data: boolean | null; error: { message: string } | null }> },
-  userId: string,
-) {
+type RoleClient = {
+  rpc: (
+    fn: "has_role",
+    args: { _user_id: string; _role: "admin" | "user" },
+  ) => PromiseLike<{ data: boolean | null; error: { message: string } | null }>;
+};
+
+async function assertAdmin(supabase: RoleClient, userId: string) {
   const { data, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error || !data) throw new Error("Forbidden: staff access required.");
 }

@@ -15,7 +15,7 @@ export function StoryEditor({
   onSave,
   onCancel,
 }: {
-  initial?: { id: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string } | null;
+  initial: { id: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string } | null;
   onSave: (v: { id?: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -95,7 +95,7 @@ export function EventEditor({
   onSave,
   onCancel,
 }: {
-  initial?: { id: string; title: string; kind: string; event_date: string; status: string; tone: string; description: string } | null;
+  initial: { id: string; title: string; kind: string; event_date: string; status: string; tone: string; description: string } | null;
   onSave: (v: { id?: string; title: string; kind: string; event_date: string; status: "upcoming" | "past"; tone: Tone; description: string }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -152,7 +152,7 @@ export function ResourceEditor({
   onSave,
   onCancel,
 }: {
-  initial?: { id: string; title: string; type: string; size_label: string; tone: string; description: string; file_url: string } | null;
+  initial: { id: string; title: string; type: string; size_label: string; tone: string; description: string; file_url: string } | null;
   onSave: (v: { id?: string; title: string; type: string; size_label: string; tone: Tone; description: string; file_url: string }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -210,7 +210,7 @@ export function OpportunityEditor({
   onSave,
   onCancel,
 }: {
-  initial?: { id: string; title: string; type: string; deadline: string; is_open: boolean; details: string; link: string } | null;
+  initial: { id: string; title: string; type: string; deadline: string; is_open: boolean; details: string; link: string } | null;
   onSave: (v: { id?: string; title: string; type: string; deadline: string; is_open: boolean; details: string; link: string }) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -267,7 +267,7 @@ export function SocialPostEditor({
   onSave,
   onCancel,
 }: {
-  initial?: { id: string; url: string; caption: string } | null;
+  initial: { id: string; url: string; caption: string } | null;
   onSave: (v: { id?: string; url: string; caption: string }) => Promise<void>;
   onCancel: () => void;
 }) {
