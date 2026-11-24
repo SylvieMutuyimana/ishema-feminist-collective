@@ -65,7 +65,7 @@ function Team() {
           </Reveal>
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {founders.map(([n, p, c], i) => (
-              <Reveal key={n + i} delay={i * 60} className="flex flex-col items-center text-center">
+              <Reveal key={i} delay={i * 60} className="flex flex-col items-center text-center">
                 <div className={`flex aspect-square w-full max-w-[180px] items-center justify-center rounded-full font-display text-3xl font-extrabold transition hover:rotate-6 md:text-4xl ${c} ${i % 2 ? "sm:mt-8" : ""}`}>{n}</div>
                 <p className="mt-3 text-sm text-muted-foreground">{p}</p>
               </Reveal>
