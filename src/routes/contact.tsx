@@ -52,7 +52,7 @@ function Contact() {
           </div>
           <div className="mt-8 rounded-[1.5rem] bg-card p-6 text-sm">
             <p className="font-bold">Other ways to reach us</p>
-            <p className="mt-2 text-muted-foreground">hello@ishema.example (placeholder) · approved social channels</p>
+            <p className="mt-2 text-muted-foreground"><a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a> · approved social channels</p>
           </div>
         </div>
 

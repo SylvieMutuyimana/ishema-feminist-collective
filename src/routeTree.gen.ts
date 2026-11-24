@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DonateRouteImport } from './routes/donate'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as AboutTeamRouteImport } from './routes/about_.team'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
@@ -35,6 +37,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
@@ -48,6 +55,11 @@ const OpportunitiesRoute = OpportunitiesRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutTeamRoute = AboutTeamRouteImport.update({
+  id: '/about_/team',
+  path: '/about/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoriesIndexRoute = StoriesIndexRouteImport.update({
@@ -75,9 +87,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/opportunities': typeof OpportunitiesRoute
   '/resources': typeof ResourcesRoute
+  '/about/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/stories/': typeof StoriesIndexRoute
@@ -87,9 +101,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/opportunities': typeof OpportunitiesRoute
   '/resources': typeof ResourcesRoute
+  '/about/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/stories': typeof StoriesIndexRoute
@@ -100,9 +116,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/opportunities': typeof OpportunitiesRoute
   '/resources': typeof ResourcesRoute
+  '/about_/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/stories/': typeof StoriesIndexRoute
@@ -114,9 +132,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/donate'
     | '/events'
     | '/opportunities'
     | '/resources'
+    | '/about/team'
     | '/stories/$slug'
     | '/work/$slug'
     | '/stories/'
@@ -126,9 +146,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/donate'
     | '/events'
     | '/opportunities'
     | '/resources'
+    | '/about/team'
     | '/stories/$slug'
     | '/work/$slug'
     | '/stories'
@@ -138,9 +160,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/donate'
     | '/events'
     | '/opportunities'
     | '/resources'
+    | '/about_/team'
     | '/stories/$slug'
     | '/work/$slug'
     | '/stories/'
@@ -151,9 +175,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  DonateRoute: typeof DonateRoute
   EventsRoute: typeof EventsRoute
   OpportunitiesRoute: typeof OpportunitiesRoute
   ResourcesRoute: typeof ResourcesRoute
+  AboutTeamRoute: typeof AboutTeamRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
@@ -183,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events': {
       id: '/events'
       path: '/events'
@@ -202,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about_/team': {
+      id: '/about_/team'
+      path: '/about/team'
+      fullPath: '/about/team'
+      preLoaderRoute: typeof AboutTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stories/': {
@@ -239,9 +279,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  DonateRoute: DonateRoute,
   EventsRoute: EventsRoute,
   OpportunitiesRoute: OpportunitiesRoute,
   ResourcesRoute: ResourcesRoute,
+  AboutTeamRoute: AboutTeamRoute,
   StoriesSlugRoute: StoriesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   StoriesIndexRoute: StoriesIndexRoute,

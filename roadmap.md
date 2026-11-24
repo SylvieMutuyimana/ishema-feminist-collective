@@ -6,3 +6,4 @@
 - [x] Replace photos with graphics
 - [x] Trim repetitive/long content
 - [x] Less "AI-made" look
+- [x] Donate page, email update, values, remove host mention, Team sub-page

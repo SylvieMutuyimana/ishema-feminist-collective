@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AboutSubnav } from "@/components/site/AboutSubnav";
 import { Art } from "@/components/site/Art";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
@@ -28,6 +29,17 @@ const objectives = [
   ["Cross-Generational Exchange", "Knowledge flowing between younger and older LBQGNC people."],
 ];
 
+const values = [
+  ["Care", "We look after one another — physically, emotionally and collectively.", "bg-coral text-cream"],
+  ["Solidarity", "We stand together, across differences, generations and regions.", "bg-purple text-cream"],
+  ["Inclusion", "Every LBQGNC person belongs here, as they are.", "bg-gold text-navy"],
+  ["Confidentiality", "Safety and privacy come first in everything we do.", "bg-navy text-cream"],
+  ["Accountability", "We own our commitments to each other and to the community.", "bg-blue text-cream"],
+  ["Shared Leadership", "Every voice counts; decisions are made collectively.", "bg-orange text-cream"],
+  ["Pride", "Ishema means pride — in who we are and where we come from.", "bg-pink text-navy"],
+  ["Joy", "Celebration and rest are part of our resistance.", "bg-card text-foreground border"],
+];
+
 function About() {
   return (
     <>
@@ -35,7 +47,9 @@ function About() {
         eyebrow="About — Who we are"
         title={<>Centring our <span className="font-serif-i normal-case text-purple">voices</span>, our lives, our <span className="text-dawn">power.</span></>}
         intro="Ishema is grounded in the culture and lived experiences of Lesbian, Bisexual, Queer and Gender Non-Conforming people in Rwanda."
-      />
+      >
+        <AboutSubnav current="about" />
+      </PageHero>
 
       {/* Story */}
       <section className="py-24">
@@ -106,6 +120,23 @@ function About() {
         </div>
       </section>
 
+      {/* Values */}
+      <section className="grain relative overflow-hidden bg-cream py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal><p className="eyebrow text-purple">What holds us together</p><h2 className="mt-4 text-3xl font-extrabold uppercase md:text-5xl">Our <span className="font-serif-i normal-case text-coral">values</span></h2></Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(([t, d, c], i) => (
+              <Reveal key={t} delay={i * 60}>
+                <div className={`flex h-full min-h-[220px] flex-col justify-between rounded-[1.75rem] p-7 transition hover:-translate-y-1 ${c} ${i % 2 ? "lg:mt-10" : ""}`}>
+                  <span className="font-serif-i text-3xl opacity-70">0{i + 1}</span>
+                  <div><h3 className="text-xl font-bold uppercase">{t}</h3><p className="mt-2 text-sm opacity-85">{d}</p></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Objectives */}
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
@@ -130,7 +161,7 @@ function About() {
             <p className="eyebrow text-blue">How we organise</p>
             <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-5xl">Flat. Shared. <span className="font-serif-i normal-case text-blue">Collective.</span></h2>
             <p className="mt-6 text-lg text-muted-foreground">
-              We operate as a movement, fiscally hosted by Blossom Bridge Initiative (BBI), an LBQGNC organisation. Our flat governance model values every member's voice and promotes shared leadership and collective decision-making.
+              We operate as a movement. Our flat governance model values every member's voice and promotes shared leadership and collective decision-making.
             </p>
           </Reveal>
           <div className="mt-14 grid gap-5 md:grid-cols-3">

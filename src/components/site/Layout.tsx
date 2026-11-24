@@ -38,7 +38,7 @@ export function SiteHeader() {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [open]);
-  const all = [...nav, { to: "/contact", label: "Contact" } as const];
+  const all = [...nav, { to: "/donate", label: "Donate" } as const, { to: "/contact", label: "Contact" } as const];
 
   return (
     <>
@@ -64,6 +64,9 @@ export function SiteHeader() {
           </div>
           <Link to="/contact" className="ml-auto hidden items-center rounded-[1.4rem] bg-gold px-5 text-sm font-bold text-navy transition hover:bg-coral hover:text-cream sm:flex md:ml-0">
             Connect With Us
+          </Link>
+          <Link to="/donate" className="hidden items-center rounded-[1.4rem] bg-coral px-5 text-sm font-bold text-cream transition hover:bg-gold hover:text-navy lg:flex">
+            Donate
           </Link>
           <button
             onClick={() => setOpen(true)}
@@ -110,7 +113,11 @@ export function SiteHeader() {
                   <span className="transition duration-300 group-hover:translate-x-3 group-hover:italic">{n.label}</span>
                   <span className="ml-auto text-lg opacity-0 transition group-hover:opacity-100">↗</span>
                 </Link>
-              ))}
+              )).flatMap((el, i) => all[i]?.to === "/about" ? [el, (
+                <Link key="team" to="/about/team" onClick={() => setOpen(false)} className="flex items-center gap-3 border-b border-cream/10 py-2 pl-10 text-base font-bold uppercase tracking-wide text-cream/80 transition hover:text-gold" activeProps={{ className: "text-gold" }}>
+                  <span className="text-pink">↳</span> Our Team
+                </Link>
+              )] : [el])}
             </nav>
             <div className="relative hidden h-[480px] lg:col-span-5 lg:block">
               {menuImages.map((src, i) => (
@@ -119,7 +126,6 @@ export function SiteHeader() {
               <span className="absolute -bottom-4 -left-4 rounded-full bg-coral px-5 py-2 text-xs font-bold uppercase tracking-widest">Rooted ✳ Rising</span>
             </div>
           </div>
-          <p className="mt-6 text-xs text-cream/50">Fiscally hosted by Blossom Bridge Initiative (BBI).</p>
         </div>
       </div>
     </>
@@ -136,7 +142,6 @@ export function SiteFooter() {
             <p className="mt-6 max-w-sm text-cream/75">
               A Rwanda-based feminist movement grounded in the lives, cultures and aspirations of LBQGNC individuals.
             </p>
-            <p className="mt-4 text-sm text-cream/60">Fiscally hosted by Blossom Bridge Initiative (BBI).</p>
           </div>
           <div className="md:col-span-3">
             <p className="eyebrow text-gold">Explore</p>
@@ -144,12 +149,14 @@ export function SiteFooter() {
               {nav.map((n) => (
                 <li key={n.to}><Link to={n.to} className="link-u">{n.label}</Link></li>
               ))}
+              <li><Link to="/about/team" className="link-u">Our Team</Link></li>
+              <li><Link to="/donate" className="link-u text-gold">Donate</Link></li>
             </ul>
           </div>
           <div className="md:col-span-4">
             <p className="eyebrow text-gold">Reach us</p>
             <ul className="mt-4 space-y-2 text-cream/80">
-              <li>hello@ishema.example <span className="text-xs text-cream/50">(placeholder)</span></li>
+              <li><a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a></li>
               <li>Kigali, Rwanda</li>
               <li className="flex gap-4 pt-2">
                 {["Instagram", "X", "LinkedIn"].map((s) => (
