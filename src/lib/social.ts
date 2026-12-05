@@ -30,7 +30,7 @@ export const SOCIAL_CHANNELS = [
     id: "linkedin",
     name: "LinkedIn",
     handle: "Ishema Feminist Collective",
-    url: "https://www.linkedin.com/company/ishema-feminist-collective/",
+    url: "https://www.linkedin.com/company/141793966/",
     embedUrl: null,
     description: "Advocacy updates, partnerships, public health awareness and collective milestones.",
     tone: "gold" as const,

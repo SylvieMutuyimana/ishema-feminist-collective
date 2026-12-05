@@ -15,7 +15,7 @@ describe("Social channels", () => {
     expect(urls["instagram"]).toBe("https://www.instagram.com/ishema_feminist/");
     expect(urls["facebook"]).toBe("https://www.facebook.com/ishema_feminist");
     expect(urls["tiktok"]).toBe("https://www.tiktok.com/@ishema_feminist");
-    expect(urls["linkedin"]).toBe("https://www.linkedin.com/company/ishema-feminist-collective/");
+    expect(urls["linkedin"]).toBe("https://www.linkedin.com/company/141793966/");
   });
 
   it("keeps every account reachable over https", () => {
