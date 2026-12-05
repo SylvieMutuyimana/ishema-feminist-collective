@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ExternalLink, Instagram, Linkedin, Mail } from "lucide-react";
+import { ExternalLink, Mail } from "lucide-react";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
+import { SocialIcon } from "@/components/site/SocialIcon";
 import { InstagramPreviewSection } from "@/components/site/InstagramPreview";
 import { Art } from "@/components/site/Art";
 import { toneBg } from "@/lib/content";
@@ -59,7 +60,7 @@ function VisibilityPage() {
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-purple">01 — Official channels</p>
           <h2 className="mt-3 text-3xl font-extrabold uppercase md:text-4xl">Find us online</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SOCIAL_CHANNELS.map((ch) => (
               <a
                 key={ch.id}
@@ -69,11 +70,7 @@ function VisibilityPage() {
                 className={`group flex flex-col justify-between rounded-[2rem] p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${toneBg[ch.tone]}`}
               >
                 <div className="flex items-center justify-between">
-                  {ch.id === "instagram" ? (
-                    <Instagram className="h-7 w-7" aria-hidden="true" />
-                  ) : (
-                    <Linkedin className="h-7 w-7" aria-hidden="true" />
-                  )}
+                  <SocialIcon id={ch.id} className="h-7 w-7" />
                   <ExternalLink className="h-5 w-5 opacity-75 transition group-hover:translate-x-1" aria-hidden="true" />
                 </div>
                 <div className="mt-8">

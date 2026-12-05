@@ -5,7 +5,8 @@ import { useState, type FormEvent } from "react";
 import { Arches } from "@/components/site/Arches";
 import { images } from "@/lib/content";
 import { submitContactFn } from "@/lib/public.functions";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
+import { SOCIAL_CHANNELS } from "@/lib/social";
+import { SocialIcon } from "@/components/site/SocialIcon";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -68,9 +69,23 @@ function Contact() {
           <div className="mt-8 rounded-[1.5rem] bg-card p-6 text-sm">
             <p className="font-bold">Other ways to reach us</p>
             <p className="mt-2 text-muted-foreground">
-              <a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a>{" · "}
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="link-u">Instagram {INSTAGRAM_HANDLE} ↗</a>
+              <a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a>
             </p>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {SOCIAL_CHANNELS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="link-u inline-flex items-center gap-2 text-sm"
+                  >
+                    <SocialIcon id={s.id} className="h-4 w-4" />
+                    {s.name} <span className="opacity-70">{s.handle}</span> ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

@@ -5,6 +5,7 @@ import logo from "@/assets/ifc_logo.jpg.asset.json";
 import { Arches } from "./Arches";
 import { images } from "@/lib/content";
 import { SOCIAL_CHANNELS } from "@/lib/social";
+import { SocialIcon } from "@/components/site/SocialIcon";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -167,13 +168,19 @@ export function SiteFooter({ isSignedIn = false }: { isSignedIn?: boolean }) {
             <ul className="mt-4 space-y-2 text-cream/80">
               <li><a href="mailto:info@ishemafeministcollective.org" className="link-u">info@ishemafeministcollective.org</a></li>
               <li>Kigali, Rwanda</li>
-              <li className="flex gap-4 pt-2">
-                {SOCIAL_CHANNELS.map((s) => (
-                  <a key={s.id} href={s.url} target="_blank" rel="noreferrer noopener" className="link-u text-sm">
-                    {s.name} ({s.handle}) ↗
+              {SOCIAL_CHANNELS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="link-u inline-flex items-center gap-2 text-sm"
+                  >
+                    <SocialIcon id={s.id} className="h-4 w-4" />
+                    {s.name} <span className="opacity-70">{s.handle}</span> ↗
                   </a>
-                ))}
-              </li>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

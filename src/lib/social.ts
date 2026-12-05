@@ -9,13 +9,31 @@ export const SOCIAL_CHANNELS = [
     tone: "coral" as const,
   },
   {
+    id: "facebook",
+    name: "Facebook",
+    handle: "@ishema_feminist",
+    url: "https://www.facebook.com/ishema_feminist",
+    embedUrl: null,
+    description: "Community conversations, event announcements and public updates from the collective.",
+    tone: "blue" as const,
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@ishema_feminist",
+    url: "https://www.tiktok.com/@ishema_feminist",
+    embedUrl: null,
+    description: "Short videos, campaigns and everyday joy from across the community.",
+    tone: "purple" as const,
+  },
+  {
     id: "linkedin",
     name: "LinkedIn",
     handle: "Ishema Feminist Collective",
     url: "https://www.linkedin.com/company/ishema-feminist-collective/",
     embedUrl: null,
     description: "Advocacy updates, partnerships, public health awareness and collective milestones.",
-    tone: "blue" as const,
+    tone: "gold" as const,
   },
 ] as const;
 
