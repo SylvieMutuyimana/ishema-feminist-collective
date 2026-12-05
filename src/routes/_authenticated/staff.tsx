@@ -160,7 +160,10 @@ function StaffDashboard() {
                   {d.stories.map((s) => (
                     <div key={s.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                       <div>
-                        <p className="font-bold">{s.title}</p>
+                        <p className="font-bold">
+                          {s.title}
+                          {!s.is_published && <span className="ml-2 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-navy">Draft</span>}
+                        </p>
                         <p className="text-xs text-muted-foreground">{s.category} · {s.date_label || "No date"} · /stories/{s.slug}</p>
                       </div>
                       <div className="flex gap-2">

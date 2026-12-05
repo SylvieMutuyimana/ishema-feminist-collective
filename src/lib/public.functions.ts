@@ -28,6 +28,7 @@ export const getStoriesFn = createServerFn({ method: "GET" }).handler(async () =
   const { data, error } = await sb
     .from("stories")
     .select("id, slug, title, category, date_label, art, excerpt, body, created_at")
+    .eq("is_published", true)
     .order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
   return data ?? [];
@@ -41,12 +42,14 @@ export const getStoryBySlugFn = createServerFn({ method: "GET" })
       .from("stories")
       .select("id, slug, title, category, date_label, art, excerpt, body, created_at")
       .eq("slug", data.slug)
+      .eq("is_published", true)
       .maybeSingle();
     if (error) throw new Error(error.message);
     const { data: related } = await sb
       .from("stories")
       .select("id, slug, title, category, date_label, art, excerpt")
       .neq("slug", data.slug)
+      .eq("is_published", true)
       .order("created_at", { ascending: false })
       .limit(3);
     return { story: story ?? null, related: related ?? [] };

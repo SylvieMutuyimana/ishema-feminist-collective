@@ -82,6 +82,7 @@ const storyInput = z.object({
   art: z.number().int().min(0).max(4),
   excerpt: z.string().trim().max(500),
   body: z.string().trim().max(20000),
+  is_published: z.boolean().optional().default(true),
 });
 
 export const saveStoryFn = createServerFn({ method: "POST" })

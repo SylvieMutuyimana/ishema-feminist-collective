@@ -23,6 +23,7 @@ export type Database = {
           name: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -52,6 +53,7 @@ export type Database = {
           title: string
           tone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -81,6 +83,7 @@ export type Database = {
           id: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -104,6 +107,7 @@ export type Database = {
           user_agent: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -133,6 +137,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deadline?: string
@@ -166,6 +171,7 @@ export type Database = {
           tone: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -197,9 +203,11 @@ export type Database = {
           date_label: string
           excerpt: string
           id: string
+          is_published: boolean
           slug: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           art?: number
           body?: string
@@ -208,6 +216,7 @@ export type Database = {
           date_label?: string
           excerpt?: string
           id?: string
+          is_published?: boolean
           slug: string
           title: string
         }
@@ -219,6 +228,7 @@ export type Database = {
           date_label?: string
           excerpt?: string
           id?: string
+          is_published?: boolean
           slug?: string
           title?: string
         }
@@ -230,6 +240,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

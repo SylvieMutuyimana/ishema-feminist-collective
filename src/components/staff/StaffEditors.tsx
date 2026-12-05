@@ -15,8 +15,8 @@ export function StoryEditor({
   onSave,
   onCancel,
 }: {
-  initial: { id: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string } | null;
-  onSave: (v: { id?: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string }) => Promise<void>;
+  initial: { id: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string; is_published?: boolean } | null;
+  onSave: (v: { id?: string; slug: string; title: string; category: string; date_label: string; art: number; excerpt: string; body: string; is_published: boolean }) => Promise<void>;
   onCancel: () => void;
 }) {
   const [title, setTitle] = useState(initial?.title ?? "");
@@ -26,6 +26,7 @@ export function StoryEditor({
   const [art, setArt] = useState(initial?.art ?? 0);
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
   const [body, setBody] = useState(initial?.body ?? "");
+  const [isPublished, setIsPublished] = useState(initial?.is_published ?? true);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: FormEvent) {
@@ -41,6 +42,7 @@ export function StoryEditor({
         art,
         excerpt,
         body,
+        is_published: isPublished,
       };
       await onSave(payload);
     } finally {
@@ -81,6 +83,10 @@ export function StoryEditor({
       </label>
       <label className="block text-sm font-semibold">Full story text
         <textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Separate paragraphs with a blank line." className={`mt-1 ${field}`} />
+      </label>
+      <label className="flex items-center gap-2.5 text-sm font-semibold">
+        <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="h-4 w-4 accent-purple" />
+        Published (visible on the public site)
       </label>
       <div className="flex gap-2">
         <button disabled={busy} className="rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-cream hover:bg-purple disabled:opacity-60">{busy ? "Saving…" : "Save story"}</button>
