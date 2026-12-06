@@ -106,6 +106,7 @@ const eventInput = z.object({
   status: z.enum(["upcoming", "past"]),
   tone: z.enum(["purple", "coral", "blue", "gold", "orange", "navy"]),
   description: z.string().trim().max(1000),
+  is_published: z.boolean().optional().default(true),
 });
 
 export const saveEventFn = createServerFn({ method: "POST" })

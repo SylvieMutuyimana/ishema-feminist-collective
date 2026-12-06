@@ -60,6 +60,7 @@ export const getEventsFn = createServerFn({ method: "GET" }).handler(async () =>
   const { data, error } = await sb
     .from("events")
     .select("id, title, kind, event_date, status, tone, description, created_at")
+    .eq("is_published", true)
     .order("event_date", { ascending: true });
   if (error) throw new Error(error.message);
   return data ?? [];

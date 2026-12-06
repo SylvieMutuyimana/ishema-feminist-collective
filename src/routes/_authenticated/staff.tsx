@@ -193,7 +193,10 @@ function StaffDashboard() {
                   {d.events.map((ev) => (
                     <div key={ev.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                       <div>
-                        <p className="font-bold">{ev.title}</p>
+                        <p className="font-bold">
+                          {ev.title}
+                          {!ev.is_published && <span className="ml-2 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-navy">Draft</span>}
+                        </p>
                         <p className="text-xs text-muted-foreground">{ev.kind} · {ev.event_date} · {ev.status}</p>
                       </div>
                       <div className="flex gap-2">

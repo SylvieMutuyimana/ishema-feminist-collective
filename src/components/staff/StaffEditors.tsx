@@ -101,8 +101,8 @@ export function EventEditor({
   onSave,
   onCancel,
 }: {
-  initial: { id: string; title: string; kind: string; event_date: string; status: string; tone: string; description: string } | null;
-  onSave: (v: { id?: string; title: string; kind: string; event_date: string; status: "upcoming" | "past"; tone: Tone; description: string }) => Promise<void>;
+  initial: { id: string; title: string; kind: string; event_date: string; status: string; tone: string; description: string; is_published?: boolean } | null;
+  onSave: (v: { id?: string; title: string; kind: string; event_date: string; status: "upcoming" | "past"; tone: Tone; description: string; is_published: boolean }) => Promise<void>;
   onCancel: () => void;
 }) {
   const [title, setTitle] = useState(initial?.title ?? "");
@@ -111,13 +111,14 @@ export function EventEditor({
   const [status, setStatus] = useState<"upcoming" | "past">(initial?.status === "past" ? "past" : "upcoming");
   const [tone, setTone] = useState<Tone>((tones.includes(initial?.tone as Tone) ? initial?.tone : "coral") as Tone);
   const [description, setDescription] = useState(initial?.description ?? "");
+  const [isPublished, setIsPublished] = useState(initial?.is_published ?? true);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     try {
-      await onSave({ ...(initial?.id ? { id: initial.id } : {}), title, kind, event_date: eventDate, status, tone, description });
+      await onSave({ ...(initial?.id ? { id: initial.id } : {}), title, kind, event_date: eventDate, status, tone, description, is_published: isPublished });
     } finally {
       setBusy(false);
     }
@@ -144,6 +145,10 @@ export function EventEditor({
       </div>
       <label className="block text-sm font-semibold">Public description (never include private venue addresses)
         <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={`mt-1 ${field}`} />
+      </label>
+      <label className="flex items-center gap-2.5 text-sm font-semibold">
+        <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="h-4 w-4 accent-purple" />
+        Published (visible on the public site)
       </label>
       <div className="flex gap-2">
         <button disabled={busy} className="rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-cream hover:bg-purple disabled:opacity-60">{busy ? "Saving…" : "Save event"}</button>

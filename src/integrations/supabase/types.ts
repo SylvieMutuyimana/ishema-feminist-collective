@@ -48,6 +48,7 @@ export type Database = {
           description: string
           event_date: string
           id: string
+          is_published: boolean
           kind: string
           status: string
           title: string
@@ -59,6 +60,7 @@ export type Database = {
           description?: string
           event_date?: string
           id?: string
+          is_published?: boolean
           kind?: string
           status?: string
           title: string
@@ -69,6 +71,7 @@ export type Database = {
           description?: string
           event_date?: string
           id?: string
+          is_published?: boolean
           kind?: string
           status?: string
           title?: string
