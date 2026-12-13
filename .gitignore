@@ -30,3 +30,7 @@ dist-ssr
 *.sln
 *.sw?
 config.bat
+
+# Local staff secrets, enquiries, sessions and uploaded media (backup separately)
+data/
+website-source.zip

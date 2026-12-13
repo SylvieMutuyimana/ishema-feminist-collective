@@ -1,9 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { localApi } from "@/lib/local-api";
+import { Button } from "@/components/ui/button";
 import {
   deleteItemFn,
   getDashboardDataFn,
@@ -22,7 +22,8 @@ import {
   StoryEditor,
 } from "@/components/staff/StaffEditors";
 
-export const Route = createFileRoute("/_authenticated/staff")({
+export const Route = createFileRoute("/staff")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Staff Dashboard — Ishema Feminist Collective" },
@@ -44,14 +45,14 @@ function StaffDashboard() {
   const [tab, setTab] = useState<Tab>("stories");
   const [editing, setEditing] = useState<{ kind: Tab; item: unknown | null } | null>(null);
 
-  const fetchStatus = useServerFn(getStaffStatusFn);
-  const fetchDashboard = useServerFn(getDashboardDataFn);
-  const saveStory = useServerFn(saveStoryFn);
-  const saveEvent = useServerFn(saveEventFn);
-  const saveResource = useServerFn(saveResourceFn);
-  const saveOpportunity = useServerFn(saveOpportunityFn);
-  const saveSocialPost = useServerFn(saveSocialPostFn);
-  const deleteItem = useServerFn(deleteItemFn);
+  const fetchStatus = getStaffStatusFn;
+  const fetchDashboard = getDashboardDataFn;
+  const saveStory = saveStoryFn;
+  const saveEvent = saveEventFn;
+  const saveResource = saveResourceFn;
+  const saveOpportunity = saveOpportunityFn;
+  const saveSocialPost = saveSocialPostFn;
+  const deleteItem = deleteItemFn;
 
   const statusQ = useQuery({ queryKey: ["staff-status"], queryFn: () => fetchStatus() });
   const dataQ = useQuery({
@@ -63,7 +64,7 @@ function StaffDashboard() {
   async function handleSignOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    await localApi("logout", {});
     await navigate({ to: "/auth", replace: true });
   }
 
@@ -97,7 +98,7 @@ function StaffDashboard() {
       <section className="mx-auto max-w-xl px-6 pt-36 pb-24 text-center">
         <h1 className="text-3xl font-extrabold uppercase">Staff access required</h1>
         <p className="mt-3 text-muted-foreground">Signed in as {statusQ.data?.email || "unknown account"}, which does not have staff permission.</p>
-        <button onClick={handleSignOut} className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream">Sign out</button>
+        <Button className="mt-6" asChild><Link to="/auth">Staff sign in</Link></Button>
       </section>
     );
   }
@@ -127,6 +128,11 @@ function StaffDashboard() {
           </button>
         </div>
 
+        <div className="mt-6 flex flex-wrap gap-3 border-b pb-6">
+          <Button asChild><Link to="/">Edit the website</Link></Button>
+          <Button variant="outline" asChild><Link to="/reset-password">Change password</Link></Button>
+          <Button variant="outline" asChild><a href="/api/local/export" download>Download content backup</a></Button>
+        </div>
         <div className="mt-6 flex flex-wrap gap-2">
           {tabs.map((t) => (
             <button
@@ -334,7 +340,7 @@ function StaffDashboard() {
               <div className="space-y-4">
                 <div>
                   <h2 className="text-xl font-bold">Staff Login Activity</h2>
-                  <p className="text-xs text-muted-foreground">Every staff sign-in is logged here with its IP address and timestamp. Automatic email alerts to info@ishemafeministcollective.org activate once your email domain is verified.</p>
+                  <p className="text-xs text-muted-foreground">Staff sign-ins are saved locally with their IP address and time. No automatic email service is connected.</p>
                 </div>
                 <div className="divide-y rounded-2xl border bg-cream">
                   {d.logins.length === 0 ? (

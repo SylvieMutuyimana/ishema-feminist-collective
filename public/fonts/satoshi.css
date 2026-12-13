@@ -1,0 +1,66 @@
+/* Satoshi */
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-0.woff2) format('woff2'),
+       url(/fonts/satoshi-1.woff) format('woff'),
+       url(/fonts/satoshi-2.ttf) format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-3.woff2) format('woff2'),
+       url(/fonts/satoshi-4.woff) format('woff'),
+       url(/fonts/satoshi-5.ttf) format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-6.woff2) format('woff2'),
+       url(/fonts/satoshi-7.woff) format('woff'),
+       url(/fonts/satoshi-8.ttf) format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-9.woff2) format('woff2'),
+       url(/fonts/satoshi-10.woff) format('woff'),
+       url(/fonts/satoshi-11.ttf) format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-12.woff2) format('woff2'),
+       url(/fonts/satoshi-13.woff) format('woff'),
+       url(/fonts/satoshi-14.ttf) format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-15.woff2) format('woff2'),
+       url(/fonts/satoshi-16.woff) format('woff'),
+       url(/fonts/satoshi-17.ttf) format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url(/fonts/satoshi-18.woff2) format('woff2'),
+       url(/fonts/satoshi-19.woff) format('woff'),
+       url(/fonts/satoshi-20.ttf) format('truetype');
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+

@@ -7,3 +7,8 @@
 - [x] Trim repetitive/long content
 - [x] Less "AI-made" look
 - [x] Donate page, email update, values, remove host mention, Team sub-page
+- [x] Review staff-editable content and dependencies preventing an independent local website
+- [ ] Replace online services entirely with durable local files and independent staff sign-in
+- [ ] Make every public page, header and footer editable in a website-like staff view
+- [ ] Add staff picture uploads and include media, fonts and current content in local files
+- [ ] Document local startup, backups and deployment; verify edits and pictures survive restart

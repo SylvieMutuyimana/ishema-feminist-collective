@@ -130,3 +130,7 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+[data-art][hidden] { display: none; }
+[data-edit-mode="text"] :is(h1,h2,h3,h4,p,span,a,label,li,button):hover { outline: 2px dashed var(--purple); outline-offset: 3px; cursor: text; }
+[data-edit-mode="images"] :is(img,[data-art]):hover { outline: 3px dashed var(--coral); outline-offset: 3px; cursor: pointer; }

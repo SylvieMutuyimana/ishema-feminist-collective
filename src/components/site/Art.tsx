@@ -78,7 +78,7 @@ const variants = [
 
 export function Art({ v = 0, className = "" }: { v?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" className={`block ${className}`} aria-hidden="true">
+    <svg data-art={v} viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" className={`block ${className}`} aria-hidden="true">
       {variants[v % variants.length]}
     </svg>
   );

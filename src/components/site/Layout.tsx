@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Art } from "@/components/site/Art";
 import { useEffect, useState, type ReactNode } from "react";
-import logo from "@/assets/ifc_logo.jpg.asset.json";
 import { Arches } from "./Arches";
 import { images } from "@/lib/content";
 import { SOCIAL_CHANNELS } from "@/lib/social";
@@ -19,7 +18,7 @@ const nav = [
 ] as const;
 
 export function Logo({ className = "h-12" }: { className?: string }) {
-  return <img src={logo.url} alt="Ishema Feminist Collective" className={`${className} w-auto mix-blend-multiply`} />;
+  return <img src="/ishema-logo.jpg" alt="Ishema Feminist Collective" className={`${className} w-auto mix-blend-multiply`} />;
 }
 
 const menuImages = [images.hero1, images.portrait, images.community, images.joy, images.mentor, images.hero1, images.community, images.portrait];

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -19,8 +18,8 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as StaffRouteImport } from './routes/staff'
 import { Route as VisibilityRouteImport } from './routes/visibility'
-import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AboutTeamRouteImport } from './routes/about_.team'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
@@ -30,10 +29,6 @@ import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -76,15 +71,15 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisibilityRoute = VisibilityRouteImport.update({
   id: '/visibility',
   path: '/visibility',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
-  id: '/staff',
-  path: '/staff',
-  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AboutTeamRoute = AboutTeamRouteImport.update({
   id: '/about_/team',
@@ -122,8 +117,8 @@ export interface FileRoutesByFullPath {
   '/opportunities': typeof OpportunitiesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/staff': typeof StaffRoute
   '/visibility': typeof VisibilityRoute
-  '/staff': typeof AuthenticatedStaffRoute
   '/about/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -140,8 +135,8 @@ export interface FileRoutesByTo {
   '/opportunities': typeof OpportunitiesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/staff': typeof StaffRoute
   '/visibility': typeof VisibilityRoute
-  '/staff': typeof AuthenticatedStaffRoute
   '/about/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -151,7 +146,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
@@ -160,8 +154,8 @@ export interface FileRoutesById {
   '/opportunities': typeof OpportunitiesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/staff': typeof StaffRoute
   '/visibility': typeof VisibilityRoute
-  '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/about_/team': typeof AboutTeamRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -180,8 +174,8 @@ export interface FileRouteTypes {
     | '/opportunities'
     | '/reset-password'
     | '/resources'
-    | '/visibility'
     | '/staff'
+    | '/visibility'
     | '/about/team'
     | '/stories/$slug'
     | '/work/$slug'
@@ -198,8 +192,8 @@ export interface FileRouteTypes {
     | '/opportunities'
     | '/reset-password'
     | '/resources'
-    | '/visibility'
     | '/staff'
+    | '/visibility'
     | '/about/team'
     | '/stories/$slug'
     | '/work/$slug'
@@ -208,7 +202,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
     | '/about'
     | '/auth'
     | '/contact'
@@ -217,8 +210,8 @@ export interface FileRouteTypes {
     | '/opportunities'
     | '/reset-password'
     | '/resources'
+    | '/staff'
     | '/visibility'
-    | '/_authenticated/staff'
     | '/about_/team'
     | '/stories/$slug'
     | '/work/$slug'
@@ -228,7 +221,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
@@ -237,6 +229,7 @@ export interface RootRouteChildren {
   OpportunitiesRoute: typeof OpportunitiesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
+  StaffRoute: typeof StaffRoute
   VisibilityRoute: typeof VisibilityRoute
   AboutTeamRoute: typeof AboutTeamRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
@@ -252,13 +245,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -317,19 +303,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visibility': {
       id: '/visibility'
       path: '/visibility'
       fullPath: '/visibility'
       preLoaderRoute: typeof VisibilityRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/staff': {
-      id: '/_authenticated/staff'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof AuthenticatedStaffRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/about_/team': {
       id: '/about_/team'
@@ -369,20 +355,8 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedStaffRoute: AuthenticatedStaffRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
@@ -391,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpportunitiesRoute: OpportunitiesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
+  StaffRoute: StaffRoute,
   VisibilityRoute: VisibilityRoute,
   AboutTeamRoute: AboutTeamRoute,
   StoriesSlugRoute: StoriesSlugRoute,
