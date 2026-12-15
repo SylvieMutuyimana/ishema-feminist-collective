@@ -118,7 +118,7 @@ The production service serves the generated SPA shell and assets from `.output/p
 
 By default it listens only on `127.0.0.1:8787`. Put a trusted HTTPS reverse proxy in front for public access. Set `LOCAL_HOST` to change binding and `LOCAL_API_PORT` to change the service port. Forward `Host`/`X-Forwarded-Host` and `X-Forwarded-Proto: https` consistently through a trusted proxy. Keep the content directory outside the web server's static public root. Use a persistent disk, restrict file access to the service account, and schedule private backups. Do not expose Vite's development server as a production website.
 
-**Lovable publishing is not the hosting solution for this local edition:** its hosted app cannot run the standalone persistent file service. Publishing the UI alone does not provide staff saves or the contact inbox. Use your computer or a server capable of running the supplied Node service. Existing historical online data is not deleted by this code change; the new website no longer reads or writes it.
+**Lovable publishing is not the hosting solution for this local edition:** its hosted app cannot run the standalone persistent file service. Without that service, public pages display the bundled content snapshot instead of going blank, but staff saves and the contact inbox are unavailable. Use your computer or a server capable of running the supplied Node service for the complete website. Existing historical online data is not deleted by this code change; the new website no longer reads or writes it.
 
 ## 7. What still needs the internet
 

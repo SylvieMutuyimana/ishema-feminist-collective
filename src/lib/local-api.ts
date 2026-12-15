@@ -17,7 +17,12 @@ export async function localApi<T>(endpoint:string, data?:unknown):Promise<T> {
 }
 export async function readContent():Promise<SiteContent> {
  if(typeof window==='undefined')return bundledContent;
- return localApi<SiteContent>('content');
+ try{return await localApi<SiteContent>('content');}
+ catch{
+  // Hosted/static previews have no persistent local service; public pages still
+  // render their bundled snapshot. Staff writes continue to report the failure.
+  return bundledContent;
+ }
 }
 export async function uploadLocalFile(file:File):Promise<string> {
  const response=await fetch('/api/local/upload',{method:'POST',credentials:'same-origin',headers:{'Content-Type':file.type},body:file});
