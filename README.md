@@ -1,212 +1,190 @@
-# Ishema Feminist Collective — Website & Staff CMS
+# Ishema Feminist Collective — self-contained website
 
-Official website and staff content management dashboard for **Ishema Feminist Collective**, a Rwanda-based LBQGNC feminist movement (`https://ubuzimaqueer.site`).
+The public website and staff editor run on your computer or your own server. **Core viewing, staff sign-in, content editing, pictures and the contact inbox do not require an online database, identity service or media host.**
 
-- **Contact email:** `info@ishemafeministcollective.org`
-- **Social channels:** Instagram (`@ishema_feminist`), Facebook (`@ishema_feminist`), TikTok (`@ishema_feminist`), LinkedIn (`https://www.linkedin.com/company/141793966/`)
-- **Stack:** TanStack Start v1, React 19, TypeScript (strict), Tailwind CSS v4, Radix UI (shadcn/ui), TanStack Query, Zod, Vitest, and Lovable Cloud (managed PostgreSQL database, auth, and server functions).
+Contact: `info@ishemafeministcollective.org`.
+Official accounts: Instagram, Facebook and TikTok `@ishema_feminist`; LinkedIn `https://www.linkedin.com/company/141793966/`.
 
----
+## 1. Install and run
 
-## 1. Prerequisites & Installation (Project Root)
-
-Everything required to install dependencies and configure the workspace lives at the repository root (`package.json`, `bun.lock`, `bunfig.toml`).
-
-### Required tools
-- **Bun `1.x`** (recommended — matches `bun.lock`) or **Node.js `22+`** with **npm `10+`**
-- **Git**
-
-### Install dependencies
-Run from the repository root:
+Install **Node.js 22 or later** and **Bun 1.x**. An internet connection is needed once to install packages. After installation, local operation does not require an internet connection. Start from the repository root:
 
 ```sh
 bun install
+bun run staff:setup
+bun run dev
 ```
 
-Or with npm:
+The setup command asks for your staff email and a new password of at least eight characters. The password input is hidden. Use the organisation email above if desired. No account is created automatically, and the old hosted account/password is not copied into this edition.
+
+Open the local URL printed by Vite (normally `http://127.0.0.1:5173`, or port 8080 inside the Lovable editor). Visit `/auth` to sign in, then `/staff` to manage collections or open any public page to edit the website itself.
+
+`bun run dev` starts both the local file service (port 8787) and Vite. Do not use `vite dev` alone: staff saving and contact enquiries require the local file service.
+
+### Commands
+
+| Command | Purpose |
+| --- | --- |
+| `bun install` | Install all packages from the root package manifest/lockfile |
+| `bun run staff:setup` | Create or replace the local staff account; signs out old sessions |
+| `bun run dev` | Run local file storage and the website together |
+| `bun run build` | Create the production SPA and assets |
+| `bun run start` | Serve the built site, local content and media on port 8787 |
+| `bun run test:local` | Test permissions, local persistence, pictures and enquiries |
+| `bun run test -- --maxWorkers=2` | Run application tests |
+| `bun run lint` | Check repository lint rules |
+| `bun run format` | Format source files |
+| `bun run source:zip` | Create a clean downloadable source ZIP under `/tmp` |
+
+## 2. How staff edit
+
+### Actual website pages
+
+Sign in and open the Home, About, Team, Work, Stories, Resources, Events, Opportunities, Visibility, Contact or Donate page. The same header, footer, typography, graphics and public layout remain visible. A staff bar appears at the bottom:
+
+- **View:** normal page navigation.
+- **Edit words:** click a word/paragraph, change its text and save. A heading with differently styled words contains multiple editable pieces; click each piece independently.
+- **Pictures:** click existing artwork or a picture, upload a PNG, JPEG, WebP or GIF, and save. The upload stays in your local files. This replaces an existing visual position; it does not add arbitrary new page sections.
+- **Restore original:** remove that specific override.
+- **Download icon:** download the public content JSON (this is not a full media/private-data backup).
+- **Sign out icon:** end the session.
+
+Text edits are scoped to the current page. The same original wording appearing several times on that page changes together. Header, menu and footer wording uses a shared scope across all pages. Link captions can be changed visually; link destinations remain defined in source. Form input values, filters and other interactive application state are not page-copy fields. Picture positions are tied to the existing page structure; after structural source changes, review saved picture positions.
+
+### Collections and inbox at `/staff`
+
+- Stories: title, URL slug, category, date label, artwork style, summary, article text and published/draft status.
+- Events: title, kind, date, upcoming/past status, colour, description and published/draft status.
+- Resources: title, type, format label, colour, description and download link.
+- Opportunities: title, type, deadline, open status, details and application link.
+- Social posts: official post link and caption.
+- Messages: incoming enquiries, name, email and text; read/delete locally.
+- Login IPs: local sign-in history and time. Behind a reverse proxy the recorded socket address can be the proxy address rather than the original visitor.
+
+Use collection forms to add/delete items or change filterable fields. Use page editing for displayed page wording and replacing graphics. Public content responses omit unpublished stories/events. Private messages, sessions and staff credentials are never returned by the public content endpoint.
+
+## 3. Files containing the website
+
+| File/folder | Contents |
+| --- | --- |
+| `src/data/site-content.json` | Included starting collections and default public wording captured from every current public page plus the shared header/footer/menu |
+| `data/content.json` | Active content file, created on first run; collections and page text/picture overrides |
+| `data/media/` | Uploaded pictures/documents, served at `/media/<filename>` |
+| `data/private.json` | Private staff password hash, hashed session references, enquiries and login history |
+| `public/ishema-logo.jpg` | Actual local logo bytes, not an external asset reference |
+| `public/fonts/` | Satoshi font files and their local stylesheet |
+| `src/components/site/Art.tsx` | Original custom graphic artwork, included in source |
+| `src/styles.css` | Styling, semantic colour tokens, typography and editing outlines |
+| `src/routes/*.tsx` | Public page layouts and original default copy; runtime overrides are applied from the content file |
+| `src/lib/content.ts` | Original focus-area content, regions, artwork indices and sample definitions |
+| `src/lib/social.ts` | Official social destinations and safe-link/date helpers |
+
+Everything needed for local core use is included in source or created inside `data/`. There is no separate database software to install. Local JSON files provide the persistent content store. Default copy remains in page source for layout rendering and in the included content file; staff overrides are the active saved values. This is not a system that rewrites React source every time staff save.
+
+`data/` is intentionally excluded from Git: it contains private enquiries and credentials. It still belongs to your local website folder and **must be backed up separately**. The initial seed under `src/data/` is included in the repository.
+
+## 4. Passwords and recovery
+
+Never add a plain-text password to this README, source code or a downloadable public archive. Passwords are salted and hashed with scrypt. Session cookies are HttpOnly and SameSite=Strict; the file contains hashed references rather than raw session tokens. Sessions last eight hours. Repeated incorrect sign-ins are limited by the running service.
+
+- To change your password while signed in, use `/reset-password` or the dashboard's **Change password** link. Enter the current password and the new password twice.
+- If you forget it, stop the local website, run `bun run staff:setup` on the machine hosting the site, and choose a new password. This requires access to that machine, not email recovery.
+- No public sign-up endpoint exists.
+- Advanced automated setup can supply `LOCAL_STAFF_EMAIL` and `LOCAL_STAFF_PASSWORD` to the setup process. These are secrets; do not put them in committed configuration or print them.
+
+## 5. Backup, restore and move to another machine
+
+For a complete backup, stop the site and copy:
+
+1. The project source (including `src/data/site-content.json` and `public/`).
+2. The entire active `data/` folder, including `content.json`, `media/` and `private.json`.
+
+Keep the full backup private: it contains staff account hashes and enquiries. Do not distribute `private.json` publicly. The dashboard JSON download includes content and picture paths, **not picture bytes or private records**. Keep `data/media/` alongside that JSON if backing up content only.
+
+Restore by placing the saved `data/` folder at the root of the installed project before starting it. Moving a populated `content.json` into another installation does not carry pictures unless `media/` is also copied. Do not delete `data/` during updates. If no active file exists, the starter file is copied once; subsequent restarts retain existing edits.
+
+`LOCAL_DATA_DIR` can specify another persistent storage directory. The same setting must be supplied to development/start/setup commands. The default is the root `data/` directory. Use a single running service per data directory; do not run independent processes writing the same files.
+
+## 6. Your own production server
 
 ```sh
-npm install
+bun install
+bun run staff:setup
+bun run build
+bun run start
 ```
 
-### Key packages installed (in `package.json`)
-- **Framework & routing:** `@tanstack/react-start`, `@tanstack/react-router`, `@tanstack/react-query`, `@tanstack/router-plugin`, `react`, `react-dom`, `vite`, `nitro`, `@lovable.dev/vite-tanstack-config`
-- **Styling & UI:** `tailwindcss`, `@tailwindcss/vite`, `tw-animate-css`, `@radix-ui/react-*`, `lucide-react`, `sonner`, `class-variance-authority`, `clsx`, `tailwind-merge`
-- **Forms & validation:** `zod`, `react-hook-form`, `@hookform/resolvers`
-- **Backend & database tooling:** `@supabase/supabase-js`, `drizzle-orm`, `drizzle-kit`, `postgres`
-- **Testing & code quality:** `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, `typescript`, `eslint`, `prettier`
+The production service serves the generated SPA shell and assets from `.output/public`, `dist/client` or `dist`, along with local content and media. Refreshes on public paths fall back to the SPA shell. Content edits do not need rebuilding; structural source changes do.
 
-### Environment variables
-- `.env` at the project root is **auto-managed by Lovable Cloud**. Do not edit it manually or commit private keys/passwords to Git.
-- Server-side functions read backend connection settings from server environment variables; client-side code reads public `VITE_*` variables.
+By default it listens only on `127.0.0.1:8787`. Put a trusted HTTPS reverse proxy in front for public access. Set `LOCAL_HOST` to change binding and `LOCAL_API_PORT` to change the service port. Forward `Host`/`X-Forwarded-Host` and `X-Forwarded-Proto: https` consistently through a trusted proxy. Keep the content directory outside the web server's static public root. Use a persistent disk, restrict file access to the service account, and schedule private backups. Do not expose Vite's development server as a production website.
 
----
+**Lovable publishing is not the hosting solution for this local edition:** its hosted app cannot run the standalone persistent file service. Publishing the UI alone does not provide staff saves or the contact inbox. Use your computer or a server capable of running the supplied Node service. Existing historical online data is not deleted by this code change; the new website no longer reads or writes it.
 
-## 2. Running, Building & Testing
+## 7. What still needs the internet
 
-All scripts are defined in `package.json` and run from the repository root (substitute `npm run` for `bun run` if using npm):
+- Clicking social links opens the actual social websites. Automatic Instagram embeds were replaced with local artwork so viewing the website does not contact Instagram.
+- Enquiries are saved in the local inbox. No automatic email delivery or login-alert email service is included. Sending an email requires your own configured mail service and an internet connection; `mailto:` links open the visitor's mail application.
+- Donations retain the existing email enquiry flow. Card payment processing cannot operate offline and is not implemented here.
+- Dependencies must be installed before offline use. Bundled fonts, artwork and logo do not fetch remote media.
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Runs `node init && vite dev` to start the local development server with hot reload |
-| `bun run build` | Runs `node init && vite build` to create a production bundle |
-| `bun run build:dev` | Creates a development-mode build |
-| `bun run preview` | Serves the built production bundle locally (`vite preview`) |
-| `bun run test` | Runs the Vitest test suite once (`vitest run`) |
-| `bun run test:watch` | Runs Vitest in interactive watch mode |
-| `bun run lint` | Runs ESLint across the repository |
-| `bun run format` | Formats all project files with Prettier |
+## 8. Root file map
 
-### Publishing vs. live database changes
-- **App code (UI, routes, server functions):** Tested in preview immediately; goes live on the public URL when you click **Publish** in Lovable.
-- **Database migrations & live rows:** Apply directly to the connected Lovable Cloud database without needing a separate publish.
-
----
-
-## 3. Updating Content (Staff Login & Dashboard)
-
-Staff members manage dynamic website content through the built-in CMS without editing code.
-
-- **Sign-in URL:** `/auth`
-- **Dashboard URL:** `/staff` (protected — redirects to `/auth` if signed out)
-- **Staff email:** `info@ishemafeministcollective.org`
-- **Staff password:** **Intentionally omitted from this repository for security.** Never commit passwords to Git. Keep the password in your team's password manager. If you need to reset or change it, click **Forgot password?** on `/auth` to receive a recovery link that opens `/reset-password`.
-- **Access control:** Public sign-ups are disabled. Only accounts with the `admin` role in `public.user_roles` (checked via `public.has_role`) can open `/staff` or mutate database records.
-
-### What can be edited in `/staff`
-1. **Stories** — Create, edit, delete stories and toggle **Published** vs **Draft** (public visitors only see published stories).
-2. **Events** — Add or edit upcoming and past gatherings, dates, categories, and color tones.
-3. **Resources** — Manage toolkits, guides, reports, labels, and download URLs.
-4. **Opportunities** — Post or close vacancies, calls for applications, grants, and announcements.
-5. **Social / IG** — Add Instagram post/reel URLs and captions featured on the Home and Online Visibility pages.
-6. **Messages** — View and delete incoming Contact form submissions (`contact_submissions`). *(Automatic email forwarding to `info@ishemafeministcollective.org` requires verifying a sender domain in Lovable.)*
-7. **Login IPs** — Audit log showing staff sign-in timestamps, IP addresses, and user agents (`login_events`).
-
-### Editing static site copy & brand info
-- Focus areas, brand color tones, default regions, and fallback data live in `src/lib/content.ts`.
-- Social media URLs and handles live in `src/lib/social.ts`.
-- Page-specific static copy (About, Team founders by initials, Donate tiers, Home copy) lives in the corresponding route files under `src/routes/`.
-
----
-
-## 4. Repository Structure & File Guide
-
-### Root files
 | Path | Purpose |
 | --- | --- |
-| `README.md` | This guide — setup, commands, staff CMS workflow, and full repo map |
-| `package.json` | Dependencies, devDependencies, and runnable scripts |
-| `bun.lock` | Locked dependency tree for reproducible installs with Bun |
-| `bunfig.toml` | Bun package manager settings and supply-chain guard exclusions |
-| `vite.config.ts` | Vite + TanStack Start + Nitro build configuration (`@lovable.dev/vite-tanstack-config`) |
-| `vitest.config.ts` | Vitest test runner configuration (`jsdom`, `@` path alias, test setup) |
-| `tsconfig.json` | Strict TypeScript compiler configuration and `@/*` path alias |
-| `drizzle.config.ts` | Drizzle Kit migration configuration pointing to `drizzle/migrations` |
-| `components.json` | shadcn/ui component generator configuration (`new-york` style, Tailwind CSS v4) |
-| `eslint.config.js` | ESLint linting rules |
-| `.prettierrc` / `.prettierignore` | Prettier formatting rules and ignored paths |
-| `.gitignore` | Files and build artifacts excluded from Git |
-| `.env` | Auto-generated Lovable Cloud environment config *(do not edit)* |
-| `init` | Project bootstrap script executed before `vite dev` / `vite build` |
-| `AGENTS.md` | Project guidelines for automated coding agents |
-| `roadmap.md` | Checklist of completed site milestones |
-| `supabase/config.toml` | Auto-generated backend project configuration *(do not edit)* |
+| `package.json`, `bun.lock`, `bunfig.toml` | Install manifest, dependency versions and Bun settings |
+| `README.md` | Installation, staff editing, storage, security, backups and source guide |
+| `vite.config.ts` | TanStack/Vite setup, SPA output and dev forwarding to the local service |
+| `vitest.config.ts`, `tsconfig.json` | Tests and strict TypeScript configuration |
+| `scripts/local-run.mjs` | Starts Vite and local storage together |
+| `scripts/local-server.mjs` | Same-origin HTTP service: public reads, staff sign-in/saves, picture serving, inbox and built-site serving |
+| `scripts/local-store.mjs` | File persistence, validation, password hashing and public draft filtering |
+| `scripts/staff-setup.mjs` | Owner-only local account setup/recovery |
+| `scripts/local-server.test.mjs` | Real local-service tests using temporary data directories |
+| `scripts/source-zip.py` | Clean source archive generator; excludes private data and repository metadata |
+| `AGENTS.md`, `roadmap.md` | Architecture rules and task checklist |
+| `components.json` | Existing design-component generator settings |
+| `eslint.config.js`, `.prettierrc`, `.prettierignore` | Lint/format settings |
+| `.gitignore` | Excludes dependencies, generated builds and private local data |
+| `init`, `.env`, `drizzle/`, `supabase/` | Historical platform/bootstrap/database files; not required for local core storage/auth and not invoked by local startup |
 
-### Database (`drizzle/`)
-| Path | Purpose |
+## 9. Routes and supporting files
+
+| File | Page or purpose |
 | --- | --- |
-| `drizzle/migrations/0000_cms_and_staff.sql` | Initial schema: `user_roles`, `has_role()`, staff trigger, `stories`, `events`, `resources`, `opportunities`, `instagram_posts`, `contact_submissions`, `login_events`, RLS policies, and starter rows |
-| `drizzle/migrations/0001_stories_published_rls.sql` | Adds `is_published` column to `stories` and restricts public `SELECT` to published stories only |
-| `drizzle/migrations/meta/` | Drizzle migration snapshots and `_journal.json` |
-| `drizzle/schema.ts` | Auto-generated placeholder *(do not edit)* |
+| `src/routes/__root.tsx` | Shared header/footer, local font links, notifications and website editor wrapper |
+| `src/routes/index.tsx` | Home |
+| `src/routes/about.tsx` | Story, mission, vision, values and objectives |
+| `src/routes/about_.team.tsx` | Team and founders by initials |
+| `src/routes/work.index.tsx` | Work overview |
+| `src/routes/work.$slug.tsx` | Six focus-area detail pages |
+| `src/routes/stories.index.tsx`, `src/routes/stories.$slug.tsx` | Story list and individual articles |
+| `src/routes/resources.tsx` | Resources |
+| `src/routes/events.tsx` | Events |
+| `src/routes/opportunities.tsx` | Opportunities |
+| `src/routes/visibility.tsx` | Online visibility and official account links |
+| `src/routes/contact.tsx` | Local enquiry form and contact details |
+| `src/routes/donate.tsx` | Donation enquiry page |
+| `src/routes/auth.tsx` | Local staff sign-in |
+| `src/routes/staff.tsx` | Content/inbox dashboard; actual access enforced by the local service |
+| `src/routes/reset-password.tsx` | Signed-in password change |
+| `src/router.tsx`, `src/routeTree.gen.ts` | TanStack router setup and generated route map (do not edit generated map) |
+| `src/start.ts`, `src/server.ts` | TanStack request/error handling; not the persistent local service |
+| `src/lib/local-api.ts` | Browser calls to the same-origin local service and collection types |
+| `src/lib/public.functions.ts` | Public collection queries and contact submission; no online database calls |
+| `src/lib/staff.functions.ts` | Dashboard CRUD calls to local service |
+| `src/components/staff/WebsiteEditor.tsx` | Staff bar, actual-page wording editor and picture replacement |
+| `src/components/staff/StaffEditors.tsx` | Collection forms |
+| `src/components/site/Layout.tsx` | Header, menu, footer, logo and shared page heading |
+| `src/components/site/AboutSubnav.tsx` | About/Team navigation |
+| `src/components/site/Art.tsx`, `Arches.tsx` | Original custom graphics |
+| `src/components/site/Reveal.tsx`, `FinalCta.tsx` | Animation wrappers and closing banner |
+| `src/components/site/InstagramPreview.tsx`, `SocialIcon.tsx` | Local social artwork and social icons/links |
+| `src/components/ui/` | Reusable buttons, dialogs and other existing design controls |
+| `src/test/` | Application tests and test setup |
+| `src/integrations/supabase/` | Historical generated integration files; local runtime does not use their clients/auth, and shared types remain compile-time only |
 
-### Public assets (`public/`) & app assets (`src/assets/`)
-| Path | Purpose |
-| --- | --- |
-| `public/favicon.png` | Site favicon |
-| `public/robots.txt` | Search engine crawler directives |
-| `src/assets/ifc_logo.jpg.asset.json` | Asset pointer for the Ishema Feminist Collective logo |
+## 10. Verification and limits
 
-### Application entry & global styling (`src/`)
-| Path | Purpose |
-| --- | --- |
-| `src/router.tsx` | Creates the TanStack Router instance and TanStack Query `QueryClient` |
-| `src/start.ts` | TanStack Start middleware (`attachSupabaseAuth`, `errorMiddleware`, `csrfMiddleware`) |
-| `src/server.ts` | Custom SSR server entry wrapping errors into a friendly 500 error page |
-| `src/styles.css` | Tailwind CSS v4 setup, Satoshi font tokens, brand color variables (navy, purple, coral, blue, gold, orange, cream), and utility classes |
-| `src/routeTree.gen.ts` | Auto-generated route tree *(regenerated by TanStack Router — do not edit)* |
+Local-service tests cover signed-out refusal, saved wording/picture/enquiry persistence through restart, public draft/private-data filtering, cross-site refusal and script upload rejection. Existing routing/social-account tests remain in place. Browser verification signs in with a temporary account, edits real homepage words, replaces artwork, reloads and checks every current public page without external requests.
 
-### Routes (`src/routes/`)
-TanStack Start uses file-based routing. Every `.tsx` file under `src/routes/` defines a URL:
-
-| File | URL | Purpose |
-| --- | --- | --- |
-| `src/routes/__root.tsx` | *(root layout)* | HTML document shell, Satoshi Fontshare stylesheet, `<SiteHeader>`, `<SiteFooter>`, auth state listener, `<Toaster>`, 404 & error boundaries |
-| `src/routes/index.tsx` | `/` | Home page — hero, collective introduction, focus areas, Instagram preview band, and call to action |
-| `src/routes/about.tsx` | `/about` | About Ishema — founding story (2024), mission, and 8 core organizational values |
-| `src/routes/about_.team.tsx` | `/about/team` | Our Team subpage — collective leadership model and founding members (listed by initials & pronouns for privacy) |
-| `src/routes/work.index.tsx` | `/work` | Overview of Ishema's six focus areas |
-| `src/routes/work.$slug.tsx` | `/work/:slug` | Detailed page for a single focus area |
-| `src/routes/stories.index.tsx` | `/stories` | Public listing of published stories from the database with category filtering |
-| `src/routes/stories.$slug.tsx` | `/stories/:slug` | Individual story reader page with related published stories |
-| `src/routes/resources.tsx` | `/resources` | Public library of toolkits, guides, reports, and publications |
-| `src/routes/events.tsx` | `/events` | Upcoming and past community events |
-| `src/routes/opportunities.tsx` | `/opportunities` | Open and closed vacancies, calls, grants, and announcements |
-| `src/routes/visibility.tsx` | `/visibility` | Online Visibility hub — official social channel cards, live Instagram embed, featured posts, recent stories, and public resources |
-| `src/routes/contact.tsx` | `/contact` | Contact form (saves submissions via `submitContactFn`) plus official email and all four social links |
-| `src/routes/donate.tsx` | `/donate` | Donation support tiers and contribution entry points (currently directed to `info@ishemafeministcollective.org` pending a Rwanda-compatible payment link) |
-| `src/routes/auth.tsx` | `/auth` | Staff sign-in and password reset request page; logs login IP via `recordLoginFn` |
-| `src/routes/reset-password.tsx` | `/reset-password` | Password recovery confirmation screen opened from reset emails |
-| `src/routes/_authenticated/route.tsx` | *(auth guard)* | Client-only layout guard (`ssr: false`) that redirects unauthenticated users to `/auth` |
-| `src/routes/_authenticated/staff.tsx` | `/staff` | Staff CMS dashboard with all 7 management tabs |
-| `src/routes/README.md` | *(docs)* | Quick reference for TanStack file-based routing conventions |
-
-### Site & staff components (`src/components/`)
-| Path | Purpose |
-| --- | --- |
-| `src/components/site/Layout.tsx` | Global `SiteHeader` (logo, ticker, Contact/Donate buttons, full-screen menu overlay) and `SiteFooter` (links, socials, staff link) |
-| `src/components/site/AboutSubnav.tsx` | Sub-navigation pill switching between **Who we are** (`/about`) and **Our team** (`/about/team`) |
-| `src/components/site/Arches.tsx` | Signature animated SVG rainbow arches motif derived from the Ishema logo |
-| `src/components/site/Art.tsx` | Custom SVG graphic compositions (variants `0`–`4`) used across pages and story cards |
-| `src/components/site/FinalCta.tsx` | Shared closing call-to-action banner linking to Contact and Our Work |
-| `src/components/site/InstagramPreview.tsx` | Live `@ishema_feminist` profile embed and featured Instagram post/reel grid |
-| `src/components/site/Reveal.tsx` | IntersectionObserver scroll-reveal animation wrapper |
-| `src/components/site/SocialIcon.tsx` | Icons for Instagram, Facebook, LinkedIn (`lucide-react`) and custom TikTok SVG glyph |
-| `src/components/site/public/fonts/` | Static legacy font files *(unused by active pages; Satoshi loads via Fontshare in `__root.tsx`)* |
-| `src/components/staff/StaffEditors.tsx` | Create/edit modal forms used in `/staff`: `StoryEditor`, `EventEditor`, `ResourceEditor`, `OpportunityEditor`, `SocialPostEditor` |
-| `src/components/ui/*.tsx` | Reusable shadcn/ui primitives (dialogs, buttons, inputs, tabs, `sonner` toasts, etc.) |
-
-### Libraries, server functions & backend integrations (`src/lib/`, `src/integrations/`, `src/hooks/`)
-| Path | Purpose |
-| --- | --- |
-| `src/lib/public.functions.ts` | Public `createServerFn` readers (`getStoriesFn`, `getStoryBySlugFn`, `getEventsFn`, `getResourcesFn`, `getOpportunitiesFn`, `getSocialPostsFn`), TanStack Query option factories, and `submitContactFn` |
-| `src/lib/staff.functions.ts` | Authenticated admin `createServerFn` endpoints (`getStaffStatusFn`, `recordLoginFn`, `getDashboardDataFn`, `saveStoryFn`, `saveEventFn`, `saveResourceFn`, `saveOpportunityFn`, `saveSocialPostFn`, `deleteItemFn`) |
-| `src/lib/content.ts` | Static focus area definitions, color tone mappings, categories, regions, and default graphic indices |
-| `src/lib/social.ts` | Official `SOCIAL_CHANNELS` array, Instagram embed URL parser (`getInstagramPostEmbedUrl`), safe URL checker, and event date badge formatter |
-| `src/lib/utils.ts` | `cn()` helper combining `clsx` and `tailwind-merge` |
-| `src/lib/error-capture.ts` | Server error capture helper used by `src/server.ts` |
-| `src/lib/error-page.ts` | Fallback HTML renderer for unhandled 500 server errors |
-| `src/lib/lovable-error-reporting.ts` | Client error reporting bridge for root error boundaries |
-| `src/hooks/use-mobile.tsx` | Responsive mobile viewport detection hook |
-| `src/integrations/supabase/*` | Auto-generated backend clients (`client.ts`, `client.server.ts`), auth middleware/attacher (`auth-middleware.ts`, `auth-attacher.ts`), preview auth storage, cron auth helper, and generated DB `types.ts` *(do not edit)* |
-
-### Tests (`src/test/`)
-| Path | Purpose |
-| --- | --- |
-| `src/test/setup.ts` | Vitest DOM setup (`@testing-library/jest-dom`, `scrollTo` and `matchMedia` shims) |
-| `src/test/app-routing.test.tsx` | Verifies the router resolves `/` to a real route rather than 404 |
-| `src/test/social-channels.test.ts` | Verifies all four official social accounts (Instagram, Facebook, TikTok, LinkedIn) and their HTTPS URLs |
-
----
-
-## 5. Database Tables & Security Rules
-
-All application tables live in the `public` schema with Row-Level Security (RLS) enabled:
-
-| Table | Public access | Staff (`admin`) access |
-| --- | --- | --- |
-| `stories` | `SELECT` where `is_published = true` | Full read (including drafts), insert, update, delete |
-| `events`, `resources`, `opportunities`, `instagram_posts` | `SELECT` | Full read, insert, update, delete |
-| `contact_submissions` | `INSERT` only (validated length rules) | Read & delete |
-| `login_events` | None | Authenticated users insert own login event; `admin` reads all |
-| `user_roles` | None | Authenticated users read own roles; checked via `public.has_role()` |
+The production static-file path must also be checked on the target server after building there. This edition has one local staff account and uses single-process file writes, not a multi-server collaborative database. Avoid simultaneous edits to the same field; the last completed save wins. Existing resources contain document placeholders without actual PDFs; upload real documents or provide real links when available.

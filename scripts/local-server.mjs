@@ -110,7 +110,7 @@ export function createLocalServer({ root = path.resolve(path.dirname(fileURLToPa
     return json(res,200,{ok:true});
    }
    if (pathname === '/api/local/page' && req.method === 'POST') {
-    const value=z.object({page:z.string().regex(/^\/(?!\/)[^?#]*$|^shared$/).max(200),key:z.string().min(1).max(3000),value:z.string().max(20000),kind:z.enum(['text','images'])}).parse(input);
+    const value=z.object({page:z.string().regex(/^\/(?!\/)[^?#]*$|^shared$/).max(200),key:z.string().min(1).max(3000).refine(key=>!['__proto__','constructor','prototype'].includes(key)),value:z.string().max(20000),kind:z.enum(['text','images'])}).parse(input);
     if(value.kind==='images' && value.value && !/^\/media\/[a-z0-9-]+\.(png|jpg|webp|gif)$/.test(value.value)) throw new Error('Upload a picture first.');
     const c=store.read();c.pages[value.page]??={text:{},images:{}};
     if(value.value) c.pages[value.page][value.kind][value.key]=value.value; else delete c.pages[value.page][value.kind][value.key];

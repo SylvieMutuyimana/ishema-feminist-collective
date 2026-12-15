@@ -1,97 +1,17 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-
-export const Route = createFileRoute("/reset-password")({
-  head: () => ({
-    meta: [
-      { title: "Set New Password — Ishema Feminist Collective" },
-      { name: "description", content: "Set a new password for your Ishema staff account." },
-      { property: "og:title", content: "Reset Password — Ishema" },
-      { property: "og:description", content: "Set a new staff password." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: ResetPasswordPage,
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState, type FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { localApi } from '@/lib/local-api';
+export const Route=createFileRoute('/reset-password')({
+ head:()=>({meta:[{title:'Change Staff Password — Ishema Feminist Collective'},{name:'description',content:'Change the password for your local Ishema staff account.'},{property:'og:title',content:'Change Staff Password — Ishema'},{property:'og:description',content:'Secure password changes for the independent staff website.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:ChangePassword,
 });
-
-function ResetPasswordPage() {
-  const navigate = useNavigate();
-  const [ready, setReady] = useState(false);
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (hash.includes("type=recovery")) setReady(true);
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setReady(true);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError("");
-    if (password.length < 8) {
-      setError("Use at least 8 characters.");
-      return;
-    }
-    if (password !== confirm) {
-      setError("Passwords do not match.");
-      return;
-    }
-    setBusy(true);
-    try {
-      const { error: err } = await supabase.auth.updateUser({ password });
-      if (err) {
-        setError(err.message);
-        return;
-      }
-      toast.success("Password updated.");
-      await navigate({ to: "/staff", replace: true });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const field = "w-full rounded-2xl border border-input bg-background px-5 py-3.5 text-sm transition focus:border-purple focus:outline-none";
-
-  return (
-    <section className="grain flex min-h-screen items-center justify-center px-6 pt-32 pb-20">
-      <div className="w-full max-w-md rounded-[2.5rem] border bg-cream p-8 shadow-xl md:p-10">
-        <p className="eyebrow text-coral">Staff Security</p>
-        <h1 className="mt-3 text-3xl font-extrabold uppercase">New Password</h1>
-        {!ready ? (
-          <div className="mt-6 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Open this page from the password reset link sent to your staff email.
-            </p>
-            <Link to="/auth" className="inline-block rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream">
-              Back to sign in
-            </Link>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label htmlFor="new-pw" className="mb-1.5 block text-sm font-semibold">New password</label>
-              <input id="new-pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
-            </div>
-            <div>
-              <label htmlFor="confirm-pw" className="mb-1.5 block text-sm font-semibold">Confirm password</label>
-              <input id="confirm-pw" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={field} />
-            </div>
-            {error && <p className="text-sm font-medium text-destructive">{error}</p>}
-            <button type="submit" disabled={busy} className="w-full rounded-full bg-navy py-3.5 text-sm font-bold text-cream transition hover:bg-purple disabled:opacity-60">
-              {busy ? "Saving…" : "Save new password"}
-            </button>
-          </form>
-        )}
-      </div>
-    </section>
-  );
+function ChangePassword(){
+ const [current,setCurrent]=useState('');const [password,setPassword]=useState('');const [confirm,setConfirm]=useState('');const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');
+ async function submit(event:FormEvent){event.preventDefault();if(password!==confirm){setMessage('Passwords do not match.');return;}setBusy(true);try{await localApi('password',{currentPassword:current,password});setCurrent('');setPassword('');setConfirm('');setMessage('Password updated.');}catch(e){setMessage(e instanceof Error?e.message:'Could not save.');}finally{setBusy(false);}}
+ return <section className="mx-auto max-w-md px-6 pt-36 pb-24"><h1 className="text-3xl font-bold">Change password</h1><form onSubmit={submit} className="mt-7 space-y-4">
+  <label className="block text-sm font-semibold">Current password<input required type="password" autoComplete="current-password" value={current} onChange={e=>setCurrent(e.target.value)} className="mt-2 w-full rounded-md border bg-background p-3"/></label>
+  <label className="block text-sm font-semibold">New password<input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-md border bg-background p-3"/></label>
+  <label className="block text-sm font-semibold">Confirm new password<input required type="password" autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)} className="mt-2 w-full rounded-md border bg-background p-3"/></label>
+  {message && <p role="status" className="text-sm">{message}</p>}<Button disabled={busy}>{busy?'Saving…':'Save password'}</Button><Button variant="ghost" asChild><Link to="/staff">Back to staff</Link></Button>
+ </form></section>;
 }

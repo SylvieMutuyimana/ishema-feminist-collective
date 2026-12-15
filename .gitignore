@@ -32,5 +32,5 @@ dist-ssr
 config.bat
 
 # Local staff secrets, enquiries, sessions and uploaded media (backup separately)
-data/
+/data/
 website-source.zip

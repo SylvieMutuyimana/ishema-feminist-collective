@@ -3,7 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ImagePlus, Pencil, Eye, X, Save, RotateCcw, Download, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { localApi, readContent, uploadLocalFile, type PageChanges } from '@/lib/local-api';
+import { localApi, readContent, uploadLocalFile } from '@/lib/local-api';
 import { toast } from 'sonner';
 
 export function WebsiteEditor({children}:{children:ReactNode}) {
@@ -16,6 +16,7 @@ export function WebsiteEditor({children}:{children:ReactNode}) {
  const [busy,setBusy]=useState(false);
  const container=useRef<HTMLDivElement>(null);
  const originals=useRef(new WeakMap<Text,string>());
+ const applied=useRef(new WeakMap<Text,string>());
  const pathname=location.pathname.replace(/\/$/,'') || '/';
  const admin=Boolean(session.data?.isAdmin);
  const editable=!['/auth','/reset-password','/staff'].includes(pathname);
@@ -33,14 +34,19 @@ export function WebsiteEditor({children}:{children:ReactNode}) {
    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node=walker.nextNode();
    while(node){
     if(node instanceof Text && node.parentElement && !node.parentElement.closest('script,style,textarea,input,[data-editor-ui]')){
-     const original=originals.current.get(node) ?? node.data;originals.current.set(node,original);
+     let original=originals.current.get(node) ?? node.data;
+     if(node.data!==original && node.data!==applied.current.get(node))original=node.data;
+     originals.current.set(node,original);
      const replacement=changes?.[scope(node.parentElement)]?.text[original.trim()];
      const next=replacement===undefined ? original : replacement;
+     applied.current.set(node,next);
      if(node.data!==next)node.data=next;
     }node=walker.nextNode();
    }
-   for(const element of root.querySelectorAll('img,[data-art]')){
-    const key=pathFor(element);element.setAttribute('data-media-key',key);
+   const elements=Array.from(root.querySelectorAll('img,[data-art]')).filter(element=>!element.hasAttribute('data-replacement'));
+   for(const element of elements)if(!element.hasAttribute('data-media-key'))element.setAttribute('data-media-key',pathFor(element));
+   for(const element of elements){
+    const key=element.getAttribute('data-media-key') ?? pathFor(element);
     const url=changes?.[scope(element)]?.images[key];
     if(element instanceof HTMLImageElement){
      if(!element.dataset['originalSrc'])element.dataset['originalSrc']=element.getAttribute('src') ?? '';

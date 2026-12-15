@@ -1,3 +1,4 @@
+import { Art } from "@/components/site/Art";
 import { Link } from "@tanstack/react-router";
 import { ExternalLink, Instagram } from "lucide-react";
 import {
@@ -35,7 +36,7 @@ export function InstagramPreviewSection({
               </span>
               <div>
                 <p className="font-bold leading-tight">{INSTAGRAM_HANDLE}</p>
-                <p className="text-xs text-muted-foreground">Instagram · Official feed</p>
+                <p className="text-xs text-muted-foreground">Instagram · Official account</p>
               </div>
             </div>
             <a
@@ -48,17 +49,11 @@ export function InstagramPreviewSection({
             </a>
           </div>
           <div className="mt-5 overflow-hidden rounded-2xl border border-navy/10 bg-background">
-            <iframe
-              title="Instagram preview for @ishema_feminist"
-              src={INSTAGRAM_EMBED_URL}
-              className="h-[420px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <Art v={2} className="h-[360px] w-full" />
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-muted-foreground">
-          <span>Preview of our Instagram profile.</span>
+          <span>Ishema on Instagram.</span>
           <a
             href={INSTAGRAM_URL}
             target="_blank"
@@ -83,12 +78,7 @@ export function InstagramPreviewSection({
                 >
                   {embedUrl ? (
                     <div className="overflow-hidden rounded-xl border border-navy/10 bg-background">
-                      <iframe
-                        title={post.caption || "Instagram post preview"}
-                        src={embedUrl}
-                        className="h-[360px] w-full border-0"
-                        loading="lazy"
-                      />
+                      <Art v={2} className="h-[360px] w-full" />
                     </div>
                   ) : (
                     <div className="flex min-h-[160px] flex-col justify-between rounded-xl bg-purple p-5 text-cream">
