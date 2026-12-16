@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { categories, type Tone } from "@/lib/content";
+import { uploadLocalFile } from "@/lib/local-api";
+import { toast } from "sonner";
 
 const field = "w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm focus:border-purple focus:outline-none";
 const tones: Tone[] = ["purple", "coral", "blue", "gold", "orange", "navy"];
@@ -204,6 +206,14 @@ export function ResourceEditor({
       </div>
       <label className="block text-sm font-semibold">Download link (https://...)
         <input value={fileUrl} onChange={(e) => setFileUrl(e.target.value)} placeholder="Optional link to PDF or document" className={`mt-1 ${field}`} />
+      </label>
+      <label className="block text-sm font-semibold">Upload resource document or image
+        <input type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" disabled={busy} className="mt-1 block w-full text-sm" onChange={async e=>{
+          const file=e.target.files?.[0];if(!file)return;setBusy(true);
+          try{setFileUrl(await uploadLocalFile(file));toast.success('File uploaded locally. Save the resource, then publish when ready.');}
+          catch(error){toast.error(error instanceof Error?error.message:'Upload failed.');}
+          finally{setBusy(false);}
+        }}/>
       </label>
       <label className="block text-sm font-semibold">Description
         <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={`mt-1 ${field}`} />

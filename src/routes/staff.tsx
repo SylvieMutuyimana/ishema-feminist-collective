@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { localApi } from "@/lib/local-api";
 import { Button } from "@/components/ui/button";
+import { PublishWebsite } from "@/components/staff/PublishWebsite";
 import {
   deleteItemFn,
   getDashboardDataFn,
@@ -70,6 +71,8 @@ function StaffDashboard() {
 
   async function refreshAll() {
     setEditing(null);
+    await queryClient.invalidateQueries({ queryKey: ["publication-status"] });
+    await queryClient.invalidateQueries({ queryKey: ["site-content"] });
     await queryClient.invalidateQueries({ queryKey: ["staff-dashboard"] });
     await queryClient.invalidateQueries({ queryKey: ["stories"] });
     await queryClient.invalidateQueries({ queryKey: ["events"] });
@@ -129,6 +132,7 @@ function StaffDashboard() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3 border-b pb-6">
+          <PublishWebsite />
           <Button asChild><Link to="/">Edit the website</Link></Button>
           <Button variant="outline" asChild><Link to="/reset-password">Change password</Link></Button>
           <Button variant="outline" asChild><a href="/api/local/export" download>Download content backup</a></Button>

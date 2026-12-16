@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build:public",
+  "outputDirectory": "dist/static",
+  "rewrites": [{"source": "/((?!assets/|media/|fonts/|api/).*)", "destination": "/index.html"}],
+  "headers": [{"source": "/media/(.*)", "headers": [{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Content-Security-Policy","value":"default-src 'none'; style-src 'unsafe-inline'; sandbox"}]}]
+}

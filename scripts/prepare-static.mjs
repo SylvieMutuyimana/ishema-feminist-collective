@@ -1,0 +1,10 @@
+import { existsSync, cpSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
+import path from 'node:path';
+const root=process.cwd();
+const base=path.join(root,'.output/public');
+const shell=['_shell.html','_shell/index.html','index.html'].map(n=>path.join(base,n)).find(existsSync);
+if(!shell)throw new Error('The public SPA shell is missing from .output/public. The static deployment was not prepared.');
+const output=path.join(root,'dist/static');
+rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
+cpSync(base,output,{recursive:true});copyFileSync(shell,path.join(output,'index.html'));
+console.log('Public website prepared in dist/static. No local service or private data is included.');

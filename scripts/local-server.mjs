@@ -5,9 +5,11 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync } from 'no
 import { randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { createStore, collections, publicContent, tokenHash, verifyPassword, hashPassword } from './local-store.mjs';
+import { createPublisher } from './local-publish.mjs';
 
 export function createLocalServer({ root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), directory = process.env['LOCAL_DATA_DIR'], serveStatic = false } = {}) {
  const store = createStore(root, directory);
+ const publisher = createPublisher({root,store});
  const failures = new Map();
  const json = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); res.end(JSON.stringify(body)); };
  async function readBody(req, max = 12 * 1024 * 1024) {
@@ -80,6 +82,11 @@ export function createLocalServer({ root = path.resolve(path.dirname(fileURLToPa
     privateData.contacts.unshift(row); store.writePrivate(privateData); return json(res,200,{ok:true,id:row.id});
    }
    if (!session || !privateData.account) return json(res,401,{error:'Staff sign-in required.'});
+   if (pathname === '/api/local/publish-status' && req.method === 'GET') return json(res,200,await publisher.status());
+   if (pathname === '/api/local/publish' && req.method === 'POST') {
+    const input=JSON.parse((await readBody(req,4096)).toString());
+    return json(res,200,await publisher.publish(input));
+   }
    if (pathname === '/api/local/logout' && req.method === 'POST') {
     privateData.sessions = privateData.sessions.filter(s => s.hash !== session.hash); store.writePrivate(privateData);
     res.setHeader('Set-Cookie','ishema_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); return json(res,200,{ok:true});

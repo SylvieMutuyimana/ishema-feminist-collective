@@ -5,6 +5,7 @@ import { ImagePlus, Pencil, Eye, X, Save, RotateCcw, Download, LogOut } from 'lu
 import { Button } from '@/components/ui/button';
 import { localApi, readContent, uploadLocalFile } from '@/lib/local-api';
 import { toast } from 'sonner';
+import { PublishWebsite } from './PublishWebsite';
 
 export function WebsiteEditor({children}:{children:ReactNode}) {
  const location=useLocation();
@@ -84,13 +85,14 @@ export function WebsiteEditor({children}:{children:ReactNode}) {
  },[changes,pathname,admin,editable,mode]);
  async function save(value:string){
   if(!selected)return;setBusy(true);
-  try{await localApi('page',{...selected,value});await client.invalidateQueries({queryKey:['site-content']});setSelected(null);toast.success('Saved to your website files.');}catch(e){toast.error(e instanceof Error?e.message:'Could not save.');}finally{setBusy(false);}
+  try{await localApi('page',{...selected,value});await client.invalidateQueries({queryKey:['site-content']});await client.invalidateQueries({queryKey:['publication-status']});setSelected(null);toast.success('Changes saved locally. Publish when ready.');}catch(e){toast.error(e instanceof Error?e.message:'Could not save.');}finally{setBusy(false);}
  }
  return <>
   <div ref={container} data-edit-mode={admin && editable ? mode : 'view'}>{children}</div>
   {admin && <div data-editor-ui className="fixed inset-x-3 bottom-3 z-[80] mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3 shadow-xl">
    <div className="flex items-center gap-3"><span className="text-sm font-bold text-purple">Ishema · Staff</span><Button variant="ghost" size="sm" asChild><Link to="/staff">Content & inbox</Link></Button></div>
    <div className="flex flex-wrap items-center gap-1">
+    {editable && <PublishWebsite/>}
     {editable && <><Button variant={mode==='view'?'secondary':'ghost'} size="sm" onClick={()=>setMode('view')}><Eye/>View</Button><Button variant={mode==='text'?'secondary':'ghost'} size="sm" onClick={()=>setMode('text')}><Pencil/>Edit words</Button><Button variant={mode==='images'?'secondary':'ghost'} size="sm" onClick={()=>setMode('images')}><ImagePlus/>Pictures</Button></>}
     <Button variant="ghost" size="icon" title="Download content backup" asChild><a href="/api/local/export" download><Download/></a></Button>
     <Button variant="ghost" size="icon" title="Sign out" onClick={async()=>{await localApi('logout',{});await client.invalidateQueries();window.location.assign('/');}}><LogOut/></Button>

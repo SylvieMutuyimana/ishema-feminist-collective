@@ -13,7 +13,7 @@ export default defineConfig({
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (!req.url?.startsWith("/api/local/") && !req.url?.startsWith("/media/")) return next();
-        const upstream = request({ hostname: "127.0.0.1", port: 8787, path: req.url, method: req.method,
+        const upstream = request({ hostname: "127.0.0.1", port: Number(process.env['LOCAL_API_PORT'] ?? 8787), path: req.url, method: req.method,
           headers: { ...req.headers, "x-forwarded-host": req.headers.host ?? "localhost:8080" } }, (remote) => {
           res.writeHead(remote.statusCode ?? 502, remote.headers);
           remote.pipe(res);

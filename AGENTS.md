@@ -15,3 +15,6 @@
 - Keep hashed credentials, hashed sessions, enquiries and login logs only in ignored `data/private.json`; public content responses must never include them.
 - Use the existing public layouts for staff page editing and apply scoped text/media overrides without changing navigation destinations; the editor preserves the site's visual design.
 - Serve local media through the local service and bundle fonts/logo under `public/`; core viewing and editing must not require an external content service.
+- Keep publication in `scripts/local-publish.mjs`, behind the existing local staff session and explicit digest-bound confirmation; only validated public content and referenced media may be staged/pushed, never private files, unrelated changes, or force pushes.
+- Use `vite.portable.config.ts` and `build:public` for independent static deployment to `dist/static`; keep the existing preview configuration separate so the public site does not depend on a hosted writable filesystem.
+- Windows launchers track their own wrapper identity and stop marker under ignored root `data/launcher`; never identify application ownership from port occupancy alone or kill all Node processes.

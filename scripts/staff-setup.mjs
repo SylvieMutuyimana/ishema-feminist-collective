@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { createStore, hashPassword } from './local-store.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const store=createStore(root,process.env['LOCAL_DATA_DIR']);
+if (store.private().account) {
+ const confirmation=readline.createInterface({input:process.stdin,output:process.stdout});
+ const answer=await new Promise(resolve=>confirmation.question('A staff account already exists. Type REPLACE to reset it and sign out sessions: ',resolve));
+ confirmation.close();
+ if(answer!=='REPLACE'){console.log('Cancelled. The existing staff account is unchanged.');process.exit(0);}
+}
 let email=process.env['LOCAL_STAFF_EMAIL'];let password=process.env['LOCAL_STAFF_PASSWORD'];
 if(!email || !password) {
  let muted=false;

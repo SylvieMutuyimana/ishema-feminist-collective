@@ -1,16 +1,8 @@
 # Roadmap
-- [x] Homepage
-- [x] Redesign top navigation
-- [x] About, Work, program pages, Stories, article, Resources, Events, Opportunities, Contact
-- [x] Satoshi font everywhere
-- [x] Replace photos with graphics
-- [x] Trim repetitive/long content
-- [x] Less "AI-made" look
-- [x] Donate page, email update, values, remove host mention, Team sub-page
-- [x] Review staff-editable content and dependencies preventing an independent local website
-- [x] Replace online services entirely with durable local files and independent staff sign-in
-- [x] Make every public page, header and footer editable in a website-like staff view
-- [x] Add staff picture uploads and include media, fonts and current content in local files
-- [x] Document local startup, backups and deployment; verify edits and pictures survive restart
-
-- [ ] Verify production static hosting on the destination machine — requires the user’s own server and its built output
+- [x] Add consent-based Windows start/stop launchers with account preservation.
+- [x] Add authenticated, confirmed public-content/media publication through the local service.
+- [x] Add staff publication controls and independent Vercel static output.
+- [x] Test local authentication, content persistence, publication safety, and public output.
+- [x] Update existing README with final workflows, security, file map, and troubleshooting.
+- [ ] Verify Windows installation/process shutdown on Windows — requires a Windows machine.
+- [ ] Verify GitHub push and Vercel production deployment — requires the owner's connected repository and Vercel project.
