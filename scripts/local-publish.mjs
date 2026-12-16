@@ -21,8 +21,6 @@ export function publicationPlan(root,store) {
  for (const table of collections) validated[table]=z.array(schemas[table].extend({id:z.string().uuid(),created_at:z.string().optional()})).max(10000).parse(input[table]);
  validated.pages=pagesSchema.parse(input.pages ?? {});
  const content=publicContent(validated);
- // Overrides for a draft article must not leak its wording into the static snapshot.
- for(const s of validated.stories.filter(s=>!s.is_published)) delete content.pages[`/stories/${s.slug}`];
  const media=new Map();
  const inspect=value=>{
   if(typeof value==='string') {

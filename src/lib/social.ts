@@ -63,6 +63,11 @@ export function isSafeHttpUrl(rawUrl: string): boolean {
   }
 }
 
+/** Same validated uploaded-file URLs accepted by the local content store. */
+export function isSafeContentUrl(rawUrl: string): boolean {
+  return /^\/media\/[a-z0-9-]+\.(png|jpg|webp|gif|pdf)$/.test(rawUrl) || isSafeHttpUrl(rawUrl);
+}
+
 export function formatEventBadge(eventDate: string): { day: string; month: string } {
   const parts = eventDate.split("-");
   const year = Number(parts[0]);

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Art } from "@/components/site/Art";
 import { Arches } from "@/components/site/Arches";
 import { Reveal } from "@/components/site/Reveal";
-import { focusAreas, resources, stories, toneBg } from "@/lib/content";
+import { focusAreas, toneBg } from "@/lib/content";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {

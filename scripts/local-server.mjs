@@ -113,7 +113,9 @@ export function createLocalServer({ root = path.resolve(path.dirname(fileURLToPa
    if (pathname === '/api/local/delete' && req.method === 'POST') {
     const value=z.object({table:z.enum([...collections,'contact_submissions']),id:z.string().uuid()}).parse(input);
     if(value.table==='contact_submissions') {privateData.contacts=privateData.contacts.filter(s=>s.id!==value.id);store.writePrivate(privateData);}
-    else {const content=store.read();content[value.table]=content[value.table].filter(s=>s.id!==value.id);store.write(content);}
+    else {const content=store.read();
+     if(value.table==='stories') {const story=content.stories.find(s=>s.id===value.id);if(story)delete content.pages[`/stories/${story.slug}`];}
+     content[value.table]=content[value.table].filter(s=>s.id!==value.id);store.write(content);}
     return json(res,200,{ok:true});
    }
    if (pathname === '/api/local/page' && req.method === 'POST') {

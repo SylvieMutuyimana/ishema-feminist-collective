@@ -4,7 +4,7 @@ import { useState } from "react";
 import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { opportunitiesQueryOptions } from "@/lib/public.functions";
-import { isSafeHttpUrl } from "@/lib/social";
+import { isSafeContentUrl } from "@/lib/social";
 
 export const Route = createFileRoute("/opportunities")({
   loader: ({ context }) => context.queryClient.ensureQueryData(opportunitiesQueryOptions()),
@@ -42,7 +42,7 @@ function Opps() {
               </span>
               <h2 className="mt-6 text-3xl font-extrabold uppercase md:text-5xl">{feat.title}</h2>
               <p className="mt-3 opacity-90">{feat.type} · Deadline {feat.deadline || "—"}</p>
-              {isSafeHttpUrl(feat.link) ? (
+              {isSafeContentUrl(feat.link) ? (
                 <a href={feat.link} target="_blank" rel="noreferrer noopener" className="mt-8 inline-flex rounded-full bg-navy px-6 py-3 text-sm font-bold">Apply now ↗</a>
               ) : (
                 <Link to="/contact" className="mt-8 inline-flex rounded-full bg-navy px-6 py-3 text-sm font-bold">Express interest →</Link>
@@ -64,7 +64,7 @@ function Opps() {
                 {sel === o.id && (
                   <div className="mb-6 space-y-4 rounded-[1.5rem] bg-card p-6 text-muted-foreground">
                     <p className="whitespace-pre-line">{o.details || "Reach out through our contact page for details."}</p>
-                    {isSafeHttpUrl(o.link) ? (
+                    {isSafeContentUrl(o.link) ? (
                       <a href={o.link} target="_blank" rel="noreferrer noopener" className="inline-flex rounded-full bg-navy px-5 py-2 text-xs font-bold text-cream">Apply / Learn more ↗</a>
                     ) : (
                       <Link to="/contact" className="inline-flex rounded-full bg-navy px-5 py-2 text-xs font-bold text-cream">Express interest →</Link>
