@@ -40,3 +40,25 @@ test('GitHub push failure preserves edits and retries the same commit without du
 test('build failure can be retried even after the seed has been prepared',async()=>{const f=fixture({failBuild:true});try{f.change();await assert.rejects(()=>f.publisher.publish(f.confirm()),/local changes are safe/);f.setBuildFailure(false);assert.equal((await f.publisher.publish(f.confirm())).pushed,true);assert.equal(f.calls.filter(a=>a[0]==='commit').length,1);}finally{f.close();}});
 test('only one publication can run at a time',async()=>{const f=fixture();try{f.change();const first=f.publisher.publish(f.confirm());await assert.rejects(()=>f.publisher.publish(f.confirm()),/already running/);await first;}finally{f.close();}});
 test('renamed scripts cannot be published as approved media',()=>{const f=fixture();try{mkdirSync(path.join(f.store.directory,'media'));writeFileSync(path.join(f.store.directory,'media','script.png'),'<script>private</script>');const c=f.store.read();c.pages['/about'].images['main>svg']='/media/script.png';f.store.write(c);assert.throws(()=>publicationPlan(f.root,f.store),/Unsafe media file/);}finally{f.close();}});
+
+test('publication uses latest edits and deletions from every collection, never seed rows or orphan overrides',async()=>{
+ const f=fixture();try{
+  const tables=['stories','events','resources','opportunities','instagram_posts'];const removed={};
+  if(!f.store.read().instagram_posts.length)f.store.save('instagram_posts',{url:'https://www.instagram.com/p/audit-original/',caption:'Original caption'});
+  for(const table of tables){const c=f.store.read();const first=c[table][0];removed[table]=first.id;c[table]=c[table].slice(1);if(table==='stories')c.pages[`/stories/${first.slug}`]={text:{removed:'DELETED_OVERRIDE'},images:{}};f.store.write(c);
+   const value={...first};delete value.id;delete value.created_at;if(table==='stories')value.slug='approved-replacement';if(table==='instagram_posts')value.caption='LATEST_APPROVED_CAPTION';else value.title=`LATEST_APPROVED_${table}`;
+   f.store.save(table,value);
+  }
+  const expected=publicationPlan(f.root,f.store).content;assert.equal(JSON.stringify(expected).includes('DELETED_OVERRIDE'),false);
+  assert.equal((await f.publisher.publish(f.confirm())).pushed,true);
+  const snapshot=JSON.parse(readFileSync(path.join(f.root,'src/data/site-content.json'),'utf8'));assert.deepEqual(snapshot,expected);
+  for(const table of tables){assert.equal(snapshot[table].some(row=>row.id===removed[table]),false);assert.equal(snapshot[table][0][table==='instagram_posts'?'caption':'title'],table==='instagram_posts'?'LATEST_APPROVED_CAPTION':`LATEST_APPROVED_${table}`);}
+ }finally{f.close();}
+});
+test('a fresh downloaded copy initializes approved media without reseeding existing deletions',()=>{
+ const f=fixture();try{mkdirSync(path.join(f.root,'public/media'),{recursive:true});const png=Buffer.from([137,80,78,71,13,10,26,10]);writeFileSync(path.join(f.root,'public/media','approved.png'),png);
+  const seed=JSON.parse(readFileSync(path.join(f.root,'src/data/site-content.json'),'utf8'));seed.pages['/about'].images.art='/media/approved.png';atomicJson(path.join(f.root,'src/data/site-content.json'),seed);
+  const directory=path.join(f.root,'new-local');const local=createStore(f.root,directory);assert.deepEqual(readFileSync(path.join(directory,'media/approved.png')),png);
+  const c=local.read();c.resources=[];local.write(c);assert.deepEqual(createStore(f.root,directory).read().resources,[]);assert.equal(publicationPlan(f.root,local).media.has('approved.png'),true);
+ }finally{f.close();}
+});

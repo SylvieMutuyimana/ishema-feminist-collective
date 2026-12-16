@@ -75,6 +75,7 @@ function StaffDashboard() {
     await queryClient.invalidateQueries({ queryKey: ["site-content"] });
     await queryClient.invalidateQueries({ queryKey: ["staff-dashboard"] });
     await queryClient.invalidateQueries({ queryKey: ["stories"] });
+    await queryClient.invalidateQueries({ queryKey: ["story"] });
     await queryClient.invalidateQueries({ queryKey: ["events"] });
     await queryClient.invalidateQueries({ queryKey: ["resources"] });
     await queryClient.invalidateQueries({ queryKey: ["opportunities"] });

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID, randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { z } from 'zod';
@@ -31,13 +31,25 @@ export function verifyPassword(password, account) {
 }
 export function tokenHash(token) { return createHash('sha256').update(token).digest('hex'); }
 export function publicContent(content) {
- return { ...Object.fromEntries(collections.map(k => [k, content[k].filter(row => !['stories','events'].includes(k) || row.is_published === true)])), pages: content.pages ?? {} };
+ const approved = Object.fromEntries(collections.map(k => [k, content[k].filter(row => !['stories','events'].includes(k) || row.is_published === true)]));
+ const storyPaths = new Set(approved.stories.map(row => `/stories/${row.slug}`));
+ const pages = Object.fromEntries(Object.entries(content.pages ?? {}).filter(([page]) => !page.startsWith('/stories/') || storyPaths.has(page)));
+ return { ...approved, pages };
 }
 export function createStore(root, directory = path.join(root, 'data')) {
  mkdirSync(directory, { recursive: true });
  const contentFile = path.join(directory, 'content.json');
  const privateFile = path.join(directory, 'private.json');
- if (!existsSync(contentFile)) atomicJson(contentFile, JSON.parse(readFileSync(path.join(root, 'src/data/site-content.json'), 'utf8')));
+ if (!existsSync(contentFile)) {
+  const seed = JSON.parse(readFileSync(path.join(root, 'src/data/site-content.json'), 'utf8'));
+  // A fresh clone carries approved uploads in public/media, not ignored data/media.
+  for (const match of JSON.stringify(seed).matchAll(/\/media\/([a-z0-9-]+\.(?:png|jpg|webp|gif|pdf))/g)) {
+   const source = path.join(root, 'public/media', match[1]);
+   const target = path.join(directory, 'media', match[1]);
+   if (existsSync(source) && !existsSync(target)) { mkdirSync(path.dirname(target), {recursive:true}); copyFileSync(source, target); }
+  }
+  atomicJson(contentFile, seed);
+ }
  if (!existsSync(privateFile)) atomicJson(privateFile, { account: null, sessions: [], contacts: [], logins: [] });
  return {
   directory,
@@ -54,6 +66,10 @@ export function createStore(root, directory = path.join(root, 'data')) {
    if (fields.id && !existing) throw new Error('Entry not found.');
    const row = { ...fields, id: fields.id ?? randomUUID(), created_at: existing?.created_at ?? new Date().toISOString() };
    content[table] = existing ? content[table].map(s => s.id === row.id ? row : s) : [row, ...content[table]];
+   if (table === 'stories' && existing && existing.slug !== row.slug) {
+    const oldPath = `/stories/${existing.slug}`; const newPath = `/stories/${row.slug}`;
+    if (content.pages?.[oldPath]) { content.pages[newPath] = content.pages[oldPath]; delete content.pages[oldPath]; }
+   }
    this.write(content);
    return { id: row.id };
   },

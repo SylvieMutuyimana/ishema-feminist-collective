@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { toneBg, type Tone } from "@/lib/content";
 import { resourcesQueryOptions } from "@/lib/public.functions";
-import { isSafeHttpUrl } from "@/lib/social";
+import { isSafeContentUrl } from "@/lib/social";
 
 export const Route = createFileRoute("/resources")({
   loader: ({ context }) => context.queryClient.ensureQueryData(resourcesQueryOptions()),
@@ -73,7 +73,7 @@ function Resources() {
             <h2 className="mt-3 text-3xl font-extrabold">{sel.title}</h2>
             <p className="mt-4 text-muted-foreground">{sel.description || "Published by Ishema Feminist Collective."}</p>
             <div className="mt-8 flex gap-3">
-              {isSafeHttpUrl(sel.file_url) ? (
+              {isSafeContentUrl(sel.file_url) ? (
                 <a href={sel.file_url} target="_blank" rel="noreferrer noopener" className="rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream hover:bg-purple">Open / Download ↗</a>
               ) : (
                 <button disabled className="cursor-not-allowed rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream opacity-50">File coming soon</button>

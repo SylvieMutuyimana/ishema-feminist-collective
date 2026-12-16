@@ -84,38 +84,4 @@ export const focusAreas = [
 
 export const categories = ["Collective Updates", "Advocacy", "Community Reflections", "Health and Well-being", "Learning", "Events"];
 
-export const stories = [
-  { slug: "rooted-and-rising", title: "Rooted and rising: notes on building a feminist home", category: "Community Reflections", date: "Sample · Oct 2026", image: hero1, excerpt: "What does it mean to build the kind of space we deserve? A reflection on care, joy and staying together." },
-  { slug: "wisdom-across-generations", title: "Wisdom across generations", category: "Learning", date: "Sample · Sep 2026", image: mentor, excerpt: "On mentorship, memory and the stories elders carry for those coming next." },
-  { slug: "on-visibility-and-safety", title: "On visibility — and on safety", category: "Advocacy", date: "Sample · Aug 2026", image: portrait, excerpt: "Being seen is power. Being safe is a right. Holding both at once." },
-  { slug: "joy-as-resistance", title: "Joy is a practice of resistance", category: "Health and Well-being", date: "Sample · Jul 2026", image: joy, excerpt: "Why rest, dance and celebration belong at the heart of the movement." },
-  { slug: "gathering-on-the-hills", title: "Gathering on the hills", category: "Collective Updates", date: "Sample · Jun 2026", image: community, excerpt: "A season of community gatherings across five regions of Rwanda." },
-  { slug: "learning-circle", title: "What a learning circle teaches", category: "Events", date: "Sample · May 2026", image: mentor, excerpt: "Notes from a peer learning session on collective leadership." },
-];
-
-export const resources = [
-  { title: "Collective care toolkit", type: "Toolkits", size: "PDF · Demo", tone: "coral" as Tone },
-  { title: "Understanding SRHR", type: "Guides", size: "PDF · Demo", tone: "blue" as Tone },
-  { title: "Annual reflections report", type: "Reports", size: "PDF · Demo", tone: "purple" as Tone },
-  { title: "Digital safety basics", type: "Learning Materials", size: "PDF · Demo", tone: "gold" as Tone },
-  { title: "Documenting our stories", type: "Publications", size: "PDF · Demo", tone: "orange" as Tone },
-  { title: "Mentorship handbook", type: "Guides", size: "PDF · Demo", tone: "navy" as Tone },
-];
-
-export const events = [
-  { day: "14", month: "Nov", title: "Community Circle", kind: "Gathering", status: "upcoming", tone: "coral" as Tone },
-  { day: "02", month: "Dec", title: "Intergenerational Story Night", kind: "Learning", status: "upcoming", tone: "purple" as Tone },
-  { day: "18", month: "Jan", title: "Well-being Workshop", kind: "Health", status: "upcoming", tone: "blue" as Tone },
-  { day: "21", month: "Aug", title: "Leadership Lab", kind: "Capacity", status: "past", tone: "gold" as Tone },
-  { day: "09", month: "Jun", title: "Joy Day", kind: "Celebration", status: "past", tone: "orange" as Tone },
-];
-
-export const opportunities = [
-  { title: "Call for community storytellers", type: "Calls for Applications", deadline: "30 Nov 2026", open: true },
-  { title: "Programme coordinator", type: "Vacancies", deadline: "15 Dec 2026", open: true },
-  { title: "Partnership: well-being allies", type: "Partnerships", deadline: "Rolling", open: true },
-  { title: "Small grants for youth-led ideas", type: "Funding Opportunities", deadline: "01 Sep 2026", open: false },
-  { title: "Community announcement", type: "Community Announcements", deadline: "—", open: false },
-];
-
 export const regions = ["Kigali", "Northern", "Western", "Southern", "Eastern"];
