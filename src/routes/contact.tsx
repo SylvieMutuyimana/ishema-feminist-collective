@@ -8,6 +8,7 @@ import { submitContactFn } from "@/lib/public.functions";
 import { SOCIAL_CHANNELS } from "@/lib/social";
 import { SocialIcon } from "@/components/site/SocialIcon";
 
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
